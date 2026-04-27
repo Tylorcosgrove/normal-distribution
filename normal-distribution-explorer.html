@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normal Distribution Explorer</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--body-bg,#f0f4f8);color:var(--text,#2d3748)}
+    header{background:var(--header-bg,linear-gradient(135deg,#667eea,#764ba2));color:#fff;padding:18px 24px;text-align:center}
+    header h1{font-size:1.5rem;font-weight:700;margin-bottom:4px}
+    header p{font-size:.85rem;opacity:.85}
+    .container{max-width:1140px;margin:0 auto;padding:14px}
+    .main-grid{display:grid;grid-template-columns:215px 1fr 220px;gap:12px;margin-bottom:12px}
+    .card{background:var(--card-bg,#fff);border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08);border:var(--card-border,none)}
+    .card h3{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted,#718096);margin-bottom:10px;padding-bottom:7px;border-bottom:2px solid var(--divider,#f0f4f8)}
+    #chart-svg{width:100%;display:block;cursor:crosshair}
+    .chart-hint{text-align:center;font-size:.7rem;color:#a0aec0;margin-top:5px}
+    .ctrl-label{font-size:.78rem;font-weight:600;color:var(--text,#4a5568);margin-bottom:4px;display:block}
+    .ctrl-group{margin-bottom:12px}
+    select{width:100%;padding:5px 8px;border:1.5px solid var(--border,#e2e8f0);border-radius:6px;font-size:.82rem;color:var(--text,#2d3748);background:var(--card-bg,#fff);cursor:pointer}
+    select:focus{outline:none;border-color:var(--primary,#667eea)}
+    .btn{width:100%;padding:7px 10px;border:1.5px solid var(--border,#e2e8f0);border-radius:7px;background:var(--card-bg,#fff);font-size:.82rem;cursor:pointer;text-align:left;margin-bottom:6px;transition:all .15s;color:var(--text,#2d3748)}
+    .btn:hover{background:var(--btn-hover,#f7fafc)}
+    .btn-primary{background:var(--primary,#667eea)!important;color:#fff!important;border-color:var(--primary,#667eea)!important}
+    .btn-primary:hover{opacity:.88!important}
+    .btn-animate{background:#7c3aed!important;color:#fff!important;border-color:#7c3aed!important}
+    .btn-animate:hover{background:#6d28d9!important}
+    .btn-stop{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}
+    .btn-stop:hover{background:#b91c1c!important}
+    .btn-warning{background:#fffbeb;color:#c05621;border-color:#fbd38d}
+    .btn-warning:hover{background:#feebc8}
+    .btn-danger{background:#fff5f5;color:#c53030;border-color:#feb2b2}
+    .btn-danger:hover{background:#fed7d7}
+    .anim-status{font-size:.73rem;color:var(--muted,#718096);text-align:center;min-height:1.15em;margin-bottom:5px;font-style:italic}
+    .check-row{display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:.8rem;color:var(--text,#4a5568)}
+    .check-row input{width:14px;height:14px;cursor:pointer}
+    .swatch{width:11px;height:11px;border-radius:2px;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
+    .hint-box{background:#fffbeb;border:1px solid #f6e05e;border-radius:7px;padding:9px 11px;font-size:.76rem;color:#744210;margin-top:10px;line-height:1.5}
+    .theme-btns{display:flex;flex-direction:column;gap:4px}
+    .theme-btn{padding:6px 10px;border:1.5px solid var(--border,#e2e8f0);border-radius:6px;font-size:.79rem;cursor:pointer;background:var(--card-bg,#fff);color:var(--text,#4a5568);text-align:left;transition:all .15s;width:100%}
+    .theme-btn:hover{border-color:#a0aec0}
+    .theme-btn.active{border-color:var(--primary,#667eea);background:var(--theme-active-bg,#f0f0ff);color:var(--primary,#667eea);font-weight:700}
+    .stat-row{display:flex;justify-content:space-between;padding:5px 0;font-size:.83rem;border-bottom:1px solid var(--divider,#f7fafc)}
+    .stat-label{color:var(--muted,#718096)}
+    .stat-value{font-weight:700;font-family:'Courier New',monospace;color:var(--text,#2d3748)}
+    .stat-value.hot{color:#dc2626}
+    .within-row{margin-bottom:9px}
+    .within-label{display:flex;justify-content:space-between;font-size:.76rem;color:var(--text,#4a5568);margin-bottom:3px}
+    .within-label span:last-child{font-weight:700}
+    .within-bar-bg{background:var(--divider,#f0f4f8);border-radius:4px;height:6px;overflow:hidden}
+    .within-bar{height:6px;border-radius:4px;width:0%;transition:width .3s ease}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .info-box{padding:14px;border-radius:8px;border-left:4px solid}
+    .info-box h4{font-size:.83rem;font-weight:700;margin-bottom:5px}
+    .info-box .big{font-size:1.6rem;font-weight:800;display:block}
+    .info-box p{font-size:.76rem;line-height:1.55}
+    @media(max-width:820px){.main-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Normal Distribution Explorer</h1>
+  <p>Interactive statistics simulation for psychology students</p>
+</header>
+<div class="container">
+  <div class="main-grid">
+
+    <!-- Controls -->
+    <div class="card">
+      <h3>Dataset</h3>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Load Preset</span>
+        <select id="preset-select">
+          <option value="">— choose —</option>
+          <option value="exam">Exam Scores</option>
+          <option value="anxiety">Anxiety Scale (GAD-7)</option>
+          <option value="reaction">Reaction Times</option>
+          <option value="iq">IQ Scores</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Outlier Threshold</span>
+        <select id="outlier-thresh">
+          <option value="1.5">±1.5 SD</option>
+          <option value="2">±2 SD (common)</option>
+          <option value="3" selected>±3 SD (99.7% rule)</option>
+        </select>
+      </div>
+
+      <div class="anim-status" id="anim-status"></div>
+      <button class="btn btn-animate" id="btn-build100">▶ Animate: Add 100 Points</button>
+      <button class="btn btn-primary" id="btn-add-random">＋ Add 10 Random Points</button>
+      <button class="btn btn-warning" id="btn-add-outlier">⚡ Add Outlier</button>
+      <button class="btn btn-danger" id="btn-clear">✕ Clear All</button>
+
+      <h3 style="margin-top:13px">SD Bands</h3>
+      <div class="check-row"><input type="checkbox" id="cb-1sd" checked><div class="swatch" id="sw-1sd"></div><span>±1σ (68%)</span></div>
+      <div class="check-row"><input type="checkbox" id="cb-2sd" checked><div class="swatch" id="sw-2sd"></div><span>±2σ (95%)</span></div>
+      <div class="check-row"><input type="checkbox" id="cb-3sd" checked><div class="swatch" id="sw-3sd"></div><span>±3σ (99.7%)</span></div>
+
+      <h3 style="margin-top:13px">Colour Scheme</h3>
+      <div class="theme-btns">
+        <button class="theme-btn active" data-theme="default">Default</button>
+        <button class="theme-btn" data-theme="colorblind">Colourblind-safe</button>
+        <button class="theme-btn" data-theme="hcontrast">High Contrast</button>
+      </div>
+
+      <div class="hint-box">💡 <b>Click</b> chart to add a point<br>🖱️ <b>Right-click</b> a dot to remove it</div>
+    </div>
+
+    <!-- Chart -->
+    <div class="card" style="padding:14px">
+      <svg id="chart-svg" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="chart-clip">
+            <rect x="60" y="10" width="600" height="265"/>
+          </clipPath>
+        </defs>
+        <rect id="svg-bg" x="0" y="0" width="680" height="390" fill="#fafbff" rx="6"/>
+        <rect id="chart-bg" x="60" y="10" width="600" height="265" fill="#fff" stroke="#e2e8f0" stroke-width="1" rx="2"/>
+        <g id="g-bands"></g>
+        <g id="g-curve"></g>
+        <g id="g-mean"></g>
+        <g id="g-sdmarks"></g>
+        <g id="g-axis"></g>
+        <g id="g-dots"></g>
+        <g id="g-empty">
+          <text x="360" y="148" text-anchor="middle" fill="#cbd5e0" font-size="14" font-family="Segoe UI,sans-serif">Click the chart or load a preset to begin</text>
+          <text x="360" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="Segoe UI,sans-serif">The normal distribution curve will appear here</text>
+        </g>
+        <text id="axis-label" x="360" y="387" text-anchor="middle" fill="#a0aec0" font-size="10" font-family="Segoe UI,sans-serif">Value</text>
+      </svg>
+      <div class="chart-hint">Click to add · Right-click dot to remove · Outliers highlighted</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card">
+      <h3>Statistics</h3>
+      <div class="stat-row"><span class="stat-label">N (count)</span><span class="stat-value" id="s-n">0</span></div>
+      <div class="stat-row"><span class="stat-label">Mean (μ)</span><span class="stat-value" id="s-mean">—</span></div>
+      <div class="stat-row"><span class="stat-label">Median</span><span class="stat-value" id="s-median">—</span></div>
+      <div class="stat-row"><span class="stat-label">Std Dev (σ)</span><span class="stat-value" id="s-sd">—</span></div>
+      <div class="stat-row"><span class="stat-label">Variance (σ²)</span><span class="stat-value" id="s-var">—</span></div>
+      <div class="stat-row"><span class="stat-label">Range</span><span class="stat-value" id="s-range">—</span></div>
+      <div class="stat-row" style="border:none"><span class="stat-label">Outliers</span><span class="stat-value" id="s-out">0</span></div>
+
+      <h3 style="margin-top:14px">Empirical Fit</h3>
+      <div class="within-row">
+        <div class="within-label"><span>Within ±1σ <em style="color:#a0aec0">(expect 68%)</em></span><span id="w-1sd">—</span></div>
+        <div class="within-bar-bg"><div class="within-bar" id="bar-1sd"></div></div>
+      </div>
+      <div class="within-row">
+        <div class="within-label"><span>Within ±2σ <em style="color:#a0aec0">(expect 95%)</em></span><span id="w-2sd">—</span></div>
+        <div class="within-bar-bg"><div class="within-bar" id="bar-2sd"></div></div>
+      </div>
+      <div class="within-row">
+        <div class="within-label"><span>Within ±3σ <em style="color:#a0aec0">(expect 99.7%)</em></span><span id="w-3sd">—</span></div>
+        <div class="within-bar-bg"><div class="within-bar" id="bar-3sd"></div></div>
+      </div>
+
+      <div id="skew-note" class="hint-box" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- Info -->
+  <div class="card">
+    <h3>The Empirical Rule (68 – 95 – 99.7)</h3>
+    <div class="info-grid" style="margin-top:10px" id="info-grid"></div>
+  </div>
+</div>
+
+<script>
+// ── Themes ────────────────────────────────────────────────────────────────────
+const THEMES = {
+  default: {
+    cssVars: {
+      '--header-bg':       'linear-gradient(135deg,#667eea,#764ba2)',
+      '--body-bg':         '#f0f4f8',
+      '--card-bg':         '#fff',
+      '--card-border':     'none',
+      '--text':            '#2d3748',
+      '--muted':           '#718096',
+      '--border':          '#e2e8f0',
+      '--primary':         '#667eea',
+      '--divider':         '#f0f4f8',
+      '--btn-hover':       '#f7fafc',
+      '--theme-active-bg': '#f0f0ff'
+    },
+    svgBg: '#fafbff', chartBg: '#fff', chartBorder: '#e2e8f0',
+    gridLine: '#f0f4f8',
+    curve: '#667eea', curveFill: 'rgba(102,126,234,0.10)', meanLine: '#4a5568',
+    bands: {
+      1: { fill: '#f0fff4', swatch: '#48bb78', mark: '#38a169' },
+      2: { fill: '#fffff0', swatch: '#ecc94b', mark: '#d69e2e' },
+      3: { fill: '#fff5f5', swatch: '#fc8181', mark: '#e53e3e' }
+    },
+    dot: '#667eea', dotStroke: '#5a6fd8',
+    outlierDot: '#fc8181', outlierStroke: '#e53e3e',
+    bars: ['#68d391', '#f6e05e', '#fc8181'],
+    infoBoxes: [
+      { bg: '#f0fff4', border: '#48bb78', head: '#276749', num: '#276749', text: '#276749' },
+      { bg: '#fffff0', border: '#ecc94b', head: '#744210', num: '#744210', text: '#4a5568' },
+      { bg: '#fff5f5', border: '#fc8181', head: '#742a2a', num: '#742a2a', text: '#4a5568' }
+    ]
+  },
+  colorblind: {
+    // Okabe-Ito palette — safe for deuteranopia & protanopia (red-green blindness)
+    cssVars: {
+      '--header-bg':       'linear-gradient(135deg,#0072B2,#005A8E)',
+      '--body-bg':         '#eef3f8',
+      '--card-bg':         '#fff',
+      '--card-border':     'none',
+      '--text':            '#1a202c',
+      '--muted':           '#4a5568',
+      '--border':          '#c8d4e0',
+      '--primary':         '#0072B2',
+      '--divider':         '#eef3f8',
+      '--btn-hover':       '#f0f5fa',
+      '--theme-active-bg': '#dceeff'
+    },
+    svgBg: '#f4f8fc', chartBg: '#fff', chartBorder: '#c8d4e0',
+    gridLine: '#eef3f8',
+    curve: '#0072B2', curveFill: 'rgba(0,114,178,0.09)', meanLine: '#111',
+    bands: {
+      1: { fill: '#fffde6', swatch: '#E8D800', mark: '#B8AA00' },
+      2: { fill: '#fff3e0', swatch: '#E69F00', mark: '#C47F00' },
+      3: { fill: '#f5eaf5', swatch: '#CC79A7', mark: '#9A4D78' }
+    },
+    dot: '#0072B2', dotStroke: '#005A8E',
+    outlierDot: '#D55E00', outlierStroke: '#AA4A00',
+    bars: ['#E8D800', '#E69F00', '#CC79A7'],
+    infoBoxes: [
+      { bg: '#fffde6', border: '#B8AA00', head: '#5A5200', num: '#5A5200', text: '#4a5568' },
+      { bg: '#fff3e0', border: '#C47F00', head: '#7A4F00', num: '#7A4F00', text: '#4a5568' },
+      { bg: '#f5eaf5', border: '#9A4D78', head: '#6B3055', num: '#6B3055', text: '#4a5568' }
+    ]
+  },
+  hcontrast: {
+    // High contrast — maximum legibility for low vision
+    cssVars: {
+      '--header-bg':       'linear-gradient(135deg,#111827,#1f2937)',
+      '--body-bg':         '#ffffff',
+      '--card-bg':         '#ffffff',
+      '--card-border':     '2px solid #111827',
+      '--text':            '#111827',
+      '--muted':           '#374151',
+      '--border':          '#374151',
+      '--primary':         '#1d4ed8',
+      '--divider':         '#d1d5db',
+      '--btn-hover':       '#f3f4f6',
+      '--theme-active-bg': '#dbeafe'
+    },
+    svgBg: '#ffffff', chartBg: '#ffffff', chartBorder: '#111827',
+    gridLine: '#e5e7eb',
+    curve: '#1d4ed8', curveFill: 'rgba(29,78,216,0.07)', meanLine: '#111827',
+    bands: {
+      1: { fill: '#fefce8', swatch: '#ca8a04', mark: '#78350f' },
+      2: { fill: '#fff7ed', swatch: '#ea580c', mark: '#7c2d12' },
+      3: { fill: '#fef2f2', swatch: '#dc2626', mark: '#7f1d1d' }
+    },
+    dot: '#1d4ed8', dotStroke: '#1e3a8a',
+    outlierDot: '#dc2626', outlierStroke: '#7f1d1d',
+    bars: ['#ca8a04', '#ea580c', '#dc2626'],
+    infoBoxes: [
+      { bg: '#fefce8', border: '#78350f', head: '#451a03', num: '#451a03', text: '#292524' },
+      { bg: '#fff7ed', border: '#7c2d12', head: '#431407', num: '#431407', text: '#292524' },
+      { bg: '#fef2f2', border: '#7f1d1d', head: '#450a0a', num: '#450a0a', text: '#292524' }
+    ]
+  }
+};
+
+// ── State ────────────────────────────────────────────────────────────────────
+const state = {
+  data: [], dataMin: 0, dataMax: 100, unit: 'pts',
+  outlierThreshold: 3, bands: { 1: true, 2: true, 3: true }, theme: 'default'
+};
+
+const PRESETS = {
+  exam:     { label: 'Exam Scores',           unit: 'pts', min: 0,   max: 100, data: [65,78,82,59,71,88,76,63,74,85,69,77,72,80,68,91,73,66,79,84,70,75,62,83,78,67,72,88,74,81] },
+  anxiety:  { label: 'Anxiety Scale (GAD-7)', unit: 'pts', min: 0,   max: 21,  data: [5,9,12,4,8,14,7,3,9,11,6,10,8,13,5,7,9,4,11,8,6,10,12,7,9,2,15,8,7,10] },
+  reaction: { label: 'Reaction Times',         unit: 'ms',  min: 100, max: 700, data: [290,340,380,265,315,370,310,285,330,360,305,335,320,355,298,410,325,275,345,375,312,328,260,368,342,318,295,350,388,307] },
+  iq:       { label: 'IQ Scores',              unit: 'pts', min: 55,  max: 145, data: [88,112,118,75,103,125,108,82,115,130,95,107,100,122,90,138,105,78,113,128,97,110,68,122,107,100,115,93,118,104] }
+};
+
+const C = { left:60, right:660, top:10, axisY:275, dotTop:295, dotBottom:378, width:600, curveH:265 };
+
+// ── Math ──────────────────────────────────────────────────────────────────────
+function normalPDF(x, mu, sd) {
+  return Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+}
+function calcStats(data) {
+  if (data.length < 2) return null;
+  const n = data.length;
+  const sorted = [...data].sort((a, b) => a - b);
+  const mean = data.reduce((a, b) => a + b, 0) / n;
+  const variance = data.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
+  const sd = Math.sqrt(variance);
+  const m = Math.floor(n / 2);
+  const median = n % 2 === 0 ? (sorted[m-1] + sorted[m]) / 2 : sorted[m];
+  return { n, mean, median, variance, sd, min: sorted[0], max: sorted[n-1] };
+}
+function toX(v)   { return C.left + (v - state.dataMin) / (state.dataMax - state.dataMin) * C.width; }
+function fromX(p) { return state.dataMin + (p - C.left) / C.width * (state.dataMax - state.dataMin); }
+function randNormal(mu, sd) {
+  const u1 = Math.random(), u2 = Math.random();
+  return mu + Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * sd;
+}
+
+// ── SVG helpers ───────────────────────────────────────────────────────────────
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function clear(id) { const g = document.getElementById(id); while (g.firstChild) g.removeChild(g.firstChild); }
+function add(id, node) { document.getElementById(id).appendChild(node); }
+
+// ── Theme application ─────────────────────────────────────────────────────────
+function applyTheme(key) {
+  state.theme = key;
+  const t = THEMES[key];
+
+  for (const [k, v] of Object.entries(t.cssVars))
+    document.documentElement.style.setProperty(k, v);
+
+  document.getElementById('svg-bg').setAttribute('fill', t.svgBg);
+  document.getElementById('chart-bg').setAttribute('fill', t.chartBg);
+  document.getElementById('chart-bg').setAttribute('stroke', t.chartBorder);
+  document.getElementById('chart-bg').setAttribute('stroke-width', key === 'hcontrast' ? '2' : '1');
+
+  [1,2,3].forEach(m => {
+    document.getElementById(`sw-${m}sd`).style.background = t.bands[m].swatch;
+    document.getElementById(`bar-${m}sd`).style.background = t.bars[m-1];
+  });
+
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === key));
+
+  // Info boxes
+  const INFO = [
+    { pct: '68%',   title: '±1 Standard Deviation',  body: 'About two-thirds of scores fall within one SD of the mean — the "typical" range. In a class of 30, approximately 20 students will score here.' },
+    { pct: '95%',   title: '±2 Standard Deviations', body: 'Scores outside ±2 SD begin to be considered unusual. In clinical psychology, this threshold often flags significant deviation from the norm.' },
+    { pct: '99.7%', title: '±3 Standard Deviations', body: 'Extreme outliers. Only ~3 in 1,000 scores fall outside this range under a true normal distribution — these warrant careful scrutiny.' }
+  ];
+  document.getElementById('info-grid').innerHTML = INFO.map((d, i) => {
+    const b = t.infoBoxes[i];
+    return `<div class="info-box" style="background:${b.bg};border-color:${b.border}">
+      <h4 style="color:${b.head}">${d.title}</h4>
+      <span class="big" style="color:${b.num}">${d.pct}</span>
+      <p style="color:${b.text}">${d.body}</p>
+    </div>`;
+  }).join('');
+
+  render();
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render() {
+  const stats = calcStats(state.data);
+  ['g-bands','g-curve','g-mean','g-sdmarks','g-axis','g-dots'].forEach(clear);
+  document.getElementById('g-empty').style.display = state.data.length < 2 ? '' : 'none';
+  drawAxis();
+  if (stats) { drawBands(stats); drawCurve(stats); drawMean(stats); drawSDMarks(stats); }
+  drawDots(stats);
+  updatePanel(stats);
+}
+
+function drawAxis() {
+  const t = THEMES[state.theme];
+  const range = state.dataMax - state.dataMin;
+  add('g-axis', el('line', { x1:C.left, y1:C.axisY, x2:C.right, y2:C.axisY, stroke:'#718096', 'stroke-width':'1.5' }));
+  for (let i = 0; i <= 10; i++) {
+    const v = state.dataMin + (range / 10) * i;
+    const x = toX(v);
+    add('g-axis', el('line', { x1:x, y1:C.axisY, x2:x, y2:C.axisY+5, stroke:'#718096', 'stroke-width':'1' }));
+    add('g-axis', el('text', { x, y:C.axisY+16, 'text-anchor':'middle', fill:'#718096', 'font-size':'9.5', 'font-family':'Segoe UI,sans-serif' }, Math.round(v * 10) / 10));
+    add('g-axis', el('line', { x1:x, y1:C.top, x2:x, y2:C.axisY, stroke:t.gridLine, 'stroke-width':'1', 'stroke-dasharray':'3,3' }));
+  }
+  add('g-axis', el('line', { x1:C.left, y1:C.dotTop-4, x2:C.right, y2:C.dotTop-4, stroke:'#e2e8f0', 'stroke-width':'1', 'stroke-dasharray':'4,3' }));
+  add('g-axis', el('text', { x:C.left-4, y:(C.dotTop+C.dotBottom)/2+3, 'text-anchor':'end', fill:'#cbd5e0', 'font-size':'8.5', 'font-family':'Segoe UI,sans-serif' }, state.unit));
+}
+
+function drawBands(stats) {
+  const t = THEMES[state.theme];
+  const { mean, sd } = stats;
+  for (const m of [3,2,1]) {
+    if (!state.bands[m]) continue;
+    const x1 = Math.max(C.left, toX(mean - m * sd));
+    const x2 = Math.min(C.right, toX(mean + m * sd));
+    if (x2 <= x1) continue;
+    add('g-bands', el('rect', { x:x1, y:C.top, width:x2-x1, height:C.axisY-C.top, fill:t.bands[m].fill }));
+  }
+}
+
+function drawCurve(stats) {
+  const t = THEMES[state.theme];
+  const { mean, sd } = stats;
+  const steps = 300;
+  const step = (state.dataMax - state.dataMin) / steps;
+  const scale = (C.curveH - 12) / normalPDF(mean, mean, sd);
+  let line = '', filled = '';
+  for (let i = 0; i <= steps; i++) {
+    const v = state.dataMin + i * step;
+    const x = toX(v);
+    const y = C.axisY - normalPDF(v, mean, sd) * scale;
+    const cmd = i === 0 ? 'M' : 'L';
+    line   += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+    filled += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+  }
+  filled += `L${toX(state.dataMax)},${C.axisY} L${toX(state.dataMin)},${C.axisY} Z`;
+  add('g-curve', el('path', { d:filled, fill:t.curveFill, stroke:'none', 'clip-path':'url(#chart-clip)' }));
+  add('g-curve', el('path', { d:line, fill:'none', stroke:t.curve, 'stroke-width':'2.5', 'stroke-linejoin':'round', 'clip-path':'url(#chart-clip)' }));
+}
+
+function drawMean(stats) {
+  const t = THEMES[state.theme];
+  const x = toX(stats.mean);
+  add('g-mean', el('line', { x1:x, y1:C.top, x2:x, y2:C.axisY, stroke:t.meanLine, 'stroke-width':'2', 'stroke-dasharray':'6,3' }));
+  add('g-mean', el('text', { x, y:C.top+11, 'text-anchor':'middle', fill:t.meanLine, 'font-size':'9.5', 'font-weight':'bold', 'font-family':'Segoe UI,sans-serif' }, `μ=${stats.mean.toFixed(1)}`));
+}
+
+function drawSDMarks(stats) {
+  const t = THEMES[state.theme];
+  const { mean, sd } = stats;
+  for (const m of [1,2,3]) {
+    if (!state.bands[m]) continue;
+    const col = t.bands[m].mark;
+    for (const sign of [-1,1]) {
+      const x = toX(mean + sign * m * sd);
+      if (x < C.left || x > C.right) continue;
+      add('g-sdmarks', el('line', { x1:x, y1:C.top+18, x2:x, y2:C.axisY, stroke:col, 'stroke-width':'1', 'stroke-dasharray':'3,3', opacity:'.7' }));
+      add('g-sdmarks', el('text', { x, y:C.axisY-4, 'text-anchor':'middle', fill:col, 'font-size':'8.5', 'font-family':'Segoe UI,sans-serif' }, `${sign>0?'+':'−'}${m}σ`));
+    }
+  }
+}
+
+function drawDots(stats) {
+  const t = THEMES[state.theme];
+  if (state.data.length === 0) return;
+  const r = 5;
+  const binW = (state.dataMax - state.dataMin) / 70;
+  const bins = {};
+  state.data.forEach((v, i) => {
+    const key = Math.round(v / binW);
+    if (!bins[key]) bins[key] = [];
+    bins[key].push(i);
+  });
+  const stackOf = new Array(state.data.length);
+  Object.values(bins).forEach(idxs => idxs.forEach((di, si) => { stackOf[di] = si; }));
+  state.data.forEach((v, idx) => {
+    const isOut = stats && Math.abs(v - stats.mean) > state.outlierThreshold * stats.sd;
+    const x = toX(v);
+    const y = C.dotBottom - r - stackOf[idx] * (r * 2 + 1.5);
+    if (x < C.left - r || x > C.right + r || y < C.dotTop) return;
+    const c = el('circle', {
+      cx: x.toFixed(1), cy: y.toFixed(1), r,
+      fill: isOut ? t.outlierDot : t.dot,
+      stroke: isOut ? t.outlierStroke : t.dotStroke,
+      'stroke-width': '1', opacity: '.88', style: 'cursor:pointer'
+    });
+    const title = document.createElementNS(NS, 'title');
+    title.textContent = `${v.toFixed(1)} ${state.unit}${isOut ? ' ← OUTLIER' : ''}`;
+    c.appendChild(title);
+    c.addEventListener('contextmenu', e => { e.preventDefault(); state.data.splice(idx, 1); render(); });
+    add('g-dots', c);
+  });
+}
+
+function updatePanel(stats) {
+  document.getElementById('s-n').textContent = state.data.length;
+  if (!stats) {
+    ['s-mean','s-median','s-sd','s-var','s-range'].forEach(id => { document.getElementById(id).textContent = '—'; });
+    document.getElementById('s-out').textContent = '0';
+    document.getElementById('s-out').className = 'stat-value';
+    [1,2,3].forEach(m => { document.getElementById(`w-${m}sd`).textContent = '—'; document.getElementById(`bar-${m}sd`).style.width = '0%'; });
+    document.getElementById('skew-note').style.display = 'none';
+    return;
+  }
+  document.getElementById('s-mean').textContent    = stats.mean.toFixed(2);
+  document.getElementById('s-median').textContent  = stats.median.toFixed(2);
+  document.getElementById('s-sd').textContent      = stats.sd.toFixed(2);
+  document.getElementById('s-var').textContent     = stats.variance.toFixed(2);
+  document.getElementById('s-range').textContent   = `${stats.min.toFixed(1)} – ${stats.max.toFixed(1)}`;
+  const outCount = state.data.filter(v => Math.abs(v - stats.mean) > state.outlierThreshold * stats.sd).length;
+  const outEl = document.getElementById('s-out');
+  outEl.textContent = outCount;
+  outEl.className = outCount > 0 ? 'stat-value hot' : 'stat-value';
+  [1,2,3].forEach(m => {
+    const cnt = state.data.filter(v => Math.abs(v - stats.mean) <= m * stats.sd).length;
+    const pct = (cnt / stats.n * 100).toFixed(1);
+    document.getElementById(`w-${m}sd`).textContent = `${cnt}/${stats.n} (${pct}%)`;
+    document.getElementById(`bar-${m}sd`).style.width = `${pct}%`;
+  });
+  const diff = stats.mean - stats.median;
+  const skewEl = document.getElementById('skew-note');
+  if (Math.abs(diff) > stats.sd * 0.15 && stats.n >= 5) {
+    const dir = diff > 0 ? 'right (positive)' : 'left (negative)';
+    skewEl.textContent = `⚠️ Mean ${diff > 0 ? '>' : '<'} Median — may be skewed ${dir}. Outliers pull the mean but not the median.`;
+    skewEl.style.display = 'block';
+  } else {
+    skewEl.style.display = 'none';
+  }
+}
+
+// ── Animation ─────────────────────────────────────────────────────────────────
+let animTimer = null, animQueue = [], animIdx = 0;
+
+function stopAnim() {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; }
+  animQueue = []; animIdx = 0;
+  const btn = document.getElementById('btn-build100');
+  btn.textContent = '▶ Animate: Add 100 Points';
+  btn.className = 'btn btn-animate';
+  document.getElementById('anim-status').textContent = '';
+}
+
+function startBuild100() {
+  if (animTimer) { stopAnim(); return; }   // toggle: click again to stop
+
+  const stats = calcStats(state.data);
+  const mu = stats ? stats.mean : (state.dataMin + state.dataMax) / 2;
+  const sd = stats ? stats.sd   : (state.dataMax - state.dataMin) / 7;
+
+  animQueue = Array.from({ length: 100 }, () =>
+    Math.round(Math.max(state.dataMin, Math.min(state.dataMax, randNormal(mu, sd))) * 10) / 10
+  );
+  animIdx = 0;
+
+  const btn = document.getElementById('btn-build100');
+  btn.textContent = '⏹ Stop Animation';
+  btn.className = 'btn btn-stop';
+
+  animTimer = setInterval(() => {
+    if (animIdx >= animQueue.length) { stopAnim(); return; }
+    state.data.push(animQueue[animIdx++]);
+    document.getElementById('anim-status').textContent = `Adding point ${animIdx} of 100…`;
+    render();
+  }, 45);
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
+document.getElementById('chart-svg').addEventListener('click', e => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const svgX = (e.clientX - rect.left) * (680 / rect.width);
+  if (svgX < C.left || svgX > C.right) return;
+  const v = fromX(svgX);
+  if (v < state.dataMin || v > state.dataMax) return;
+  state.data.push(Math.round(v * 10) / 10);
+  render();
+});
+
+document.getElementById('preset-select').addEventListener('change', e => {
+  const p = PRESETS[e.target.value]; if (!p) return;
+  stopAnim();
+  state.data = [...p.data]; state.dataMin = p.min; state.dataMax = p.max; state.unit = p.unit;
+  document.getElementById('axis-label').textContent = p.label;
+  render();
+});
+
+document.getElementById('outlier-thresh').addEventListener('change', e => {
+  state.outlierThreshold = parseFloat(e.target.value); render();
+});
+
+document.getElementById('btn-build100').addEventListener('click', startBuild100);
+
+document.getElementById('btn-add-random').addEventListener('click', () => {
+  const stats = calcStats(state.data);
+  const mu = stats ? stats.mean : (state.dataMin + state.dataMax) / 2;
+  const sd = stats ? stats.sd   : (state.dataMax - state.dataMin) / 8;
+  for (let i = 0; i < 10; i++)
+    state.data.push(Math.round(Math.max(state.dataMin, Math.min(state.dataMax, randNormal(mu, sd))) * 10) / 10);
+  render();
+});
+
+document.getElementById('btn-add-outlier').addEventListener('click', () => {
+  const stats = calcStats(state.data);
+  if (!stats) { state.data.push(Math.round(state.dataMax * 0.96 * 10) / 10); render(); return; }
+  const dir  = Math.random() < 0.5 ? -1 : 1;
+  const dist = (state.outlierThreshold + 0.6 + Math.random() * 0.8) * stats.sd;
+  state.data.push(Math.round(Math.max(state.dataMin, Math.min(state.dataMax, stats.mean + dir * dist)) * 10) / 10);
+  render();
+});
+
+document.getElementById('btn-clear').addEventListener('click', () => {
+  stopAnim(); state.data = [];
+  document.getElementById('preset-select').value = '';
+  render();
+});
+
+[1,2,3].forEach(m => {
+  document.getElementById(`cb-${m}sd`).addEventListener('change', e => {
+    state.bands[m] = e.target.checked; render();
+  });
+});
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+});
+
+// Init
+applyTheme('default');
+</script>
+</body>
+</html>
