@@ -56,17 +56,217 @@
     .info-box .big{font-size:1.6rem;font-weight:800;display:block}
     .info-box p{font-size:.76rem;line-height:1.55}
     @media(max-width:820px){.main-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+
+    /* ── Lesson overlay ───────────────────────────────────────────────────── */
+    #lesson-overlay{
+      position:fixed;inset:0;z-index:9999;
+      background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      display:flex;align-items:center;justify-content:center;
+      padding:16px;
+      transition:opacity .5s ease;
+    }
+    #lesson-overlay.fade-out{opacity:0;pointer-events:none}
+    #lesson-card{
+      background:#fff;border-radius:20px;
+      max-width:720px;width:100%;
+      box-shadow:0 24px 80px rgba(0,0,0,.35);
+      display:flex;flex-direction:column;
+      max-height:92vh;overflow:hidden;
+    }
+    #lesson-header{
+      background:linear-gradient(135deg,#667eea,#764ba2);
+      padding:18px 24px 14px;color:#fff;
+      border-radius:20px 20px 0 0;
+      flex-shrink:0;
+    }
+    #lesson-step-label{font-size:.75rem;opacity:.75;margin-bottom:6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+    #lesson-progress-track{background:rgba(255,255,255,.25);border-radius:10px;height:6px;overflow:hidden}
+    #lesson-progress-fill{height:6px;border-radius:10px;background:#fff;transition:width .4s ease;width:0%}
+    #lesson-dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+    .l-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s}
+    .l-dot.done{background:rgba(255,255,255,.9)}
+    .l-dot.active{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+    #lesson-content{
+      padding:28px 32px;
+      overflow-y:auto;
+      flex:1;
+    }
+    #lesson-footer{
+      padding:16px 32px;
+      border-top:1px solid #f0f4f8;
+      display:flex;align-items:center;justify-content:space-between;
+      flex-shrink:0;
+      background:#fafbff;
+      border-radius:0 0 20px 20px;
+    }
+    .l-btn{
+      padding:10px 24px;border-radius:10px;font-size:.9rem;font-weight:600;
+      cursor:pointer;border:none;transition:all .15s;
+    }
+    .l-btn-secondary{background:#f0f4f8;color:#4a5568}
+    .l-btn-secondary:hover{background:#e2e8f0}
+    .l-btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+    .l-btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+    .l-btn-primary:disabled{background:#cbd5e0;cursor:not-allowed;transform:none;opacity:1}
+    .l-btn-skip{background:none;border:none;color:#a0aec0;font-size:.8rem;cursor:pointer;padding:4px 8px}
+    .l-btn-skip:hover{color:#718096}
+
+    /* Slide content styles */
+    .ls-title{font-size:1.6rem;font-weight:800;color:#2d3748;margin-bottom:8px;line-height:1.2}
+    .ls-subtitle{font-size:1rem;color:#667eea;font-weight:600;margin-bottom:16px}
+    .ls-body{font-size:.97rem;color:#4a5568;line-height:1.7;margin-bottom:14px}
+    .ls-highlight{
+      background:linear-gradient(135deg,#f0f0ff,#f5f0ff);
+      border-left:4px solid #667eea;
+      border-radius:0 10px 10px 0;
+      padding:12px 16px;
+      font-size:.93rem;color:#3730a3;
+      margin:14px 0;line-height:1.6;
+    }
+    .ls-highlight strong{color:#4338ca}
+    .ls-key-points{list-style:none;padding:0;margin:14px 0}
+    .ls-key-points li{
+      padding:8px 12px 8px 36px;
+      position:relative;font-size:.93rem;
+      color:#4a5568;line-height:1.5;
+      border-radius:8px;
+      margin-bottom:6px;
+      background:#f7fafc;
+    }
+    .ls-key-points li::before{
+      content:attr(data-icon);
+      position:absolute;left:10px;top:8px;
+      font-size:1rem;
+    }
+    .ls-example-tag{
+      display:inline-block;
+      background:#e9d8fd;color:#553c9a;
+      border-radius:20px;padding:3px 12px;
+      font-size:.78rem;font-weight:600;
+      margin:2px;
+    }
+
+    /* MCQ styles */
+    .mcq-question{font-size:1.05rem;font-weight:700;color:#2d3748;margin-bottom:18px;line-height:1.5}
+    .mcq-options{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+    .mcq-opt{
+      padding:12px 16px;border-radius:10px;
+      border:2px solid #e2e8f0;background:#fff;
+      cursor:pointer;text-align:left;
+      font-size:.93rem;color:#4a5568;
+      transition:all .15s;line-height:1.4;
+      display:flex;align-items:flex-start;gap:10px;
+    }
+    .mcq-opt:hover:not(.selected){border-color:#667eea;background:#f0f0ff}
+    .mcq-opt.correct{border-color:#48bb78;background:#f0fff4;color:#22543d;font-weight:600}
+    .mcq-opt.wrong{border-color:#fc8181;background:#fff5f5;color:#742a2a}
+    .mcq-opt.disabled{cursor:not-allowed;opacity:.6}
+    .mcq-opt .opt-letter{
+      min-width:24px;height:24px;border-radius:50%;
+      background:#f0f4f8;color:#718096;
+      font-size:.78rem;font-weight:700;
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;margin-top:1px;
+    }
+    .mcq-opt.correct .opt-letter{background:#48bb78;color:#fff}
+    .mcq-opt.wrong .opt-letter{background:#fc8181;color:#fff}
+    .mcq-feedback{
+      padding:10px 14px;border-radius:8px;font-size:.88rem;line-height:1.5;
+      margin-top:4px;display:none;
+    }
+    .mcq-feedback.show{display:block}
+    .mcq-feedback.correct{background:#f0fff4;border:1px solid #68d391;color:#276749}
+    .mcq-feedback.wrong{background:#fff5f5;border:1px solid #fc8181;color:#742a2a}
+
+    /* Mini animation chart */
+    #lesson-anim-svg{width:100%;display:block;border-radius:8px;background:#fafbff;border:1px solid #e2e8f0}
+    #lesson-anim-status{text-align:center;font-size:.83rem;color:#718096;min-height:1.4em;margin:8px 0;font-style:italic}
+    .anim-controls{display:flex;gap:10px;justify-content:center;margin-bottom:12px}
+    .anim-play-btn{
+      padding:8px 20px;border-radius:8px;font-size:.87rem;font-weight:600;
+      cursor:pointer;border:none;
+      background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+      transition:all .15s;
+    }
+    .anim-play-btn:hover{opacity:.9}
+    .anim-play-btn:disabled{background:#cbd5e0;cursor:not-allowed}
+
+    /* Empirical rule visual */
+    #empirical-svg{width:100%;display:block;border-radius:8px}
+    .emp-legend{display:flex;gap:18px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .emp-legend-item{display:flex;align-items:center;gap:6px;font-size:.82rem;color:#4a5568}
+    .emp-swatch{width:14px;height:14px;border-radius:3px}
+
+    /* Welcome slide */
+    .welcome-icon{font-size:3.5rem;text-align:center;margin-bottom:16px;animation:bounceIn .6s ease}
+    @keyframes bounceIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+    .welcome-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+    .welcome-chip{
+      padding:6px 14px;border-radius:20px;font-size:.82rem;font-weight:600;
+      background:#f0f0ff;color:#667eea;border:1px solid #c7d2fe;
+    }
+
+    /* Done slide */
+    .done-checkmarks{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+    .done-check{
+      display:flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:8px;
+      background:#f0fff4;border:1px solid #9ae6b4;
+      font-size:.93rem;color:#276749;
+    }
+    .done-enter-btn{
+      display:block;width:100%;
+      padding:14px;border-radius:12px;
+      background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+      font-size:1.05rem;font-weight:700;border:none;cursor:pointer;
+      margin-top:20px;transition:all .2s;
+      text-align:center;
+    }
+    .done-enter-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(102,126,234,.4)}
+
+    /* Slide transition */
+    #lesson-content{transition:opacity .2s ease}
+    #lesson-content.fading{opacity:0}
+
+    /* Psychology slide */
+    .psych-test-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+    .psych-test{
+      padding:10px 12px;border-radius:8px;
+      background:#f0f0ff;border:1px solid #c7d2fe;
+      text-align:center;font-size:.82rem;font-weight:600;color:#4338ca;
+    }
+    .psych-test .test-name{font-size:.95rem;margin-bottom:3px}
+    .psych-test .test-use{font-size:.72rem;color:#6366f1;font-weight:400}
   </style>
 </head>
 <body>
+
+<!-- ── Lesson Overlay ─────────────────────────────────────────────────────── -->
+<div id="lesson-overlay">
+  <div id="lesson-card">
+    <div id="lesson-header">
+      <div id="lesson-step-label">Step 1 of 10</div>
+      <div id="lesson-progress-track">
+        <div id="lesson-progress-fill"></div>
+      </div>
+      <div id="lesson-dots"></div>
+    </div>
+    <div id="lesson-content"></div>
+    <div id="lesson-footer">
+      <button class="l-btn l-btn-secondary" id="l-prev">← Back</button>
+      <button class="l-btn-skip" id="l-skip">Skip lesson</button>
+      <button class="l-btn l-btn-primary" id="l-next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main Tool ──────────────────────────────────────────────────────────── -->
 <header>
   <h1>Normal Distribution Explorer</h1>
   <p>Interactive statistics simulation for psychology students</p>
 </header>
 <div class="container">
   <div class="main-grid">
-
-    <!-- Controls -->
     <div class="card">
       <h3>Dataset</h3>
       <div class="ctrl-group">
@@ -87,44 +287,29 @@
           <option value="3" selected>±3 SD (99.7% rule)</option>
         </select>
       </div>
-
       <div class="anim-status" id="anim-status"></div>
       <button class="btn btn-animate" id="btn-build100">▶ Animate: Add 100 Points</button>
       <button class="btn btn-primary" id="btn-add-random">＋ Add 10 Random Points</button>
       <button class="btn btn-warning" id="btn-add-outlier">⚡ Add Outlier</button>
       <button class="btn btn-danger" id="btn-clear">✕ Clear All</button>
-
       <h3 style="margin-top:13px">SD Bands</h3>
       <div class="check-row"><input type="checkbox" id="cb-1sd" checked><div class="swatch" id="sw-1sd"></div><span>±1σ (68%)</span></div>
       <div class="check-row"><input type="checkbox" id="cb-2sd" checked><div class="swatch" id="sw-2sd"></div><span>±2σ (95%)</span></div>
       <div class="check-row"><input type="checkbox" id="cb-3sd" checked><div class="swatch" id="sw-3sd"></div><span>±3σ (99.7%)</span></div>
-
       <h3 style="margin-top:13px">Colour Scheme</h3>
       <div class="theme-btns">
         <button class="theme-btn active" data-theme="default">Default</button>
         <button class="theme-btn" data-theme="colorblind">Colourblind-safe</button>
         <button class="theme-btn" data-theme="hcontrast">High Contrast</button>
       </div>
-
       <div class="hint-box">💡 <b>Click</b> chart to add a point<br>🖱️ <b>Right-click</b> a dot to remove it</div>
     </div>
-
-    <!-- Chart -->
     <div class="card" style="padding:14px">
       <svg id="chart-svg" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <clipPath id="chart-clip">
-            <rect x="60" y="10" width="600" height="265"/>
-          </clipPath>
-        </defs>
+        <defs><clipPath id="chart-clip"><rect x="60" y="10" width="600" height="265"/></clipPath></defs>
         <rect id="svg-bg" x="0" y="0" width="680" height="390" fill="#fafbff" rx="6"/>
         <rect id="chart-bg" x="60" y="10" width="600" height="265" fill="#fff" stroke="#e2e8f0" stroke-width="1" rx="2"/>
-        <g id="g-bands"></g>
-        <g id="g-curve"></g>
-        <g id="g-mean"></g>
-        <g id="g-sdmarks"></g>
-        <g id="g-axis"></g>
-        <g id="g-dots"></g>
+        <g id="g-bands"></g><g id="g-curve"></g><g id="g-mean"></g><g id="g-sdmarks"></g><g id="g-axis"></g><g id="g-dots"></g>
         <g id="g-empty">
           <text x="360" y="148" text-anchor="middle" fill="#cbd5e0" font-size="14" font-family="Segoe UI,sans-serif">Click the chart or load a preset to begin</text>
           <text x="360" y="170" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="Segoe UI,sans-serif">The normal distribution curve will appear here</text>
@@ -133,8 +318,6 @@
       </svg>
       <div class="chart-hint">Click to add · Right-click dot to remove · Outliers highlighted</div>
     </div>
-
-    <!-- Stats -->
     <div class="card">
       <h3>Statistics</h3>
       <div class="stat-row"><span class="stat-label">N (count)</span><span class="stat-value" id="s-n">0</span></div>
@@ -144,7 +327,6 @@
       <div class="stat-row"><span class="stat-label">Variance (σ²)</span><span class="stat-value" id="s-var">—</span></div>
       <div class="stat-row"><span class="stat-label">Range</span><span class="stat-value" id="s-range">—</span></div>
       <div class="stat-row" style="border:none"><span class="stat-label">Outliers</span><span class="stat-value" id="s-out">0</span></div>
-
       <h3 style="margin-top:14px">Empirical Fit</h3>
       <div class="within-row">
         <div class="within-label"><span>Within ±1σ <em style="color:#a0aec0">(expect 68%)</em></span><span id="w-1sd">—</span></div>
@@ -158,12 +340,9 @@
         <div class="within-label"><span>Within ±3σ <em style="color:#a0aec0">(expect 99.7%)</em></span><span id="w-3sd">—</span></div>
         <div class="within-bar-bg"><div class="within-bar" id="bar-3sd"></div></div>
       </div>
-
       <div id="skew-note" class="hint-box" style="display:none"></div>
     </div>
   </div>
-
-  <!-- Info -->
   <div class="card">
     <h3>The Empirical Rule (68 – 95 – 99.7)</h3>
     <div class="info-grid" style="margin-top:10px" id="info-grid"></div>
@@ -171,436 +350,949 @@
 </div>
 
 <script>
-// ── Themes ────────────────────────────────────────────────────────────────────
+// ── Tool: Themes ───────────────────────────────────────────────────────────────
 const THEMES = {
   default: {
-    cssVars: {
-      '--header-bg':       'linear-gradient(135deg,#667eea,#764ba2)',
-      '--body-bg':         '#f0f4f8',
-      '--card-bg':         '#fff',
-      '--card-border':     'none',
-      '--text':            '#2d3748',
-      '--muted':           '#718096',
-      '--border':          '#e2e8f0',
-      '--primary':         '#667eea',
-      '--divider':         '#f0f4f8',
-      '--btn-hover':       '#f7fafc',
-      '--theme-active-bg': '#f0f0ff'
-    },
-    svgBg: '#fafbff', chartBg: '#fff', chartBorder: '#e2e8f0',
-    gridLine: '#f0f4f8',
-    curve: '#667eea', curveFill: 'rgba(102,126,234,0.10)', meanLine: '#4a5568',
-    bands: {
-      1: { fill: '#f0fff4', swatch: '#48bb78', mark: '#38a169' },
-      2: { fill: '#fffff0', swatch: '#ecc94b', mark: '#d69e2e' },
-      3: { fill: '#fff5f5', swatch: '#fc8181', mark: '#e53e3e' }
-    },
-    dot: '#667eea', dotStroke: '#5a6fd8',
-    outlierDot: '#fc8181', outlierStroke: '#e53e3e',
-    bars: ['#68d391', '#f6e05e', '#fc8181'],
-    infoBoxes: [
-      { bg: '#f0fff4', border: '#48bb78', head: '#276749', num: '#276749', text: '#276749' },
-      { bg: '#fffff0', border: '#ecc94b', head: '#744210', num: '#744210', text: '#4a5568' },
-      { bg: '#fff5f5', border: '#fc8181', head: '#742a2a', num: '#742a2a', text: '#4a5568' }
-    ]
+    cssVars: {'--header-bg':'linear-gradient(135deg,#667eea,#764ba2)','--body-bg':'#f0f4f8','--card-bg':'#fff','--card-border':'none','--text':'#2d3748','--muted':'#718096','--border':'#e2e8f0','--primary':'#667eea','--divider':'#f0f4f8','--btn-hover':'#f7fafc','--theme-active-bg':'#f0f0ff'},
+    svgBg:'#fafbff',chartBg:'#fff',chartBorder:'#e2e8f0',gridLine:'#f0f4f8',
+    curve:'#667eea',curveFill:'rgba(102,126,234,0.10)',meanLine:'#4a5568',
+    bands:{1:{fill:'#f0fff4',swatch:'#48bb78',mark:'#38a169'},2:{fill:'#fffff0',swatch:'#ecc94b',mark:'#d69e2e'},3:{fill:'#fff5f5',swatch:'#fc8181',mark:'#e53e3e'}},
+    dot:'#667eea',dotStroke:'#5a6fd8',outlierDot:'#fc8181',outlierStroke:'#e53e3e',
+    bars:['#68d391','#f6e05e','#fc8181'],
+    infoBoxes:[{bg:'#f0fff4',border:'#48bb78',head:'#276749',num:'#276749',text:'#276749'},{bg:'#fffff0',border:'#ecc94b',head:'#744210',num:'#744210',text:'#4a5568'},{bg:'#fff5f5',border:'#fc8181',head:'#742a2a',num:'#742a2a',text:'#4a5568'}]
   },
   colorblind: {
-    // Okabe-Ito palette — safe for deuteranopia & protanopia (red-green blindness)
-    cssVars: {
-      '--header-bg':       'linear-gradient(135deg,#0072B2,#005A8E)',
-      '--body-bg':         '#eef3f8',
-      '--card-bg':         '#fff',
-      '--card-border':     'none',
-      '--text':            '#1a202c',
-      '--muted':           '#4a5568',
-      '--border':          '#c8d4e0',
-      '--primary':         '#0072B2',
-      '--divider':         '#eef3f8',
-      '--btn-hover':       '#f0f5fa',
-      '--theme-active-bg': '#dceeff'
-    },
-    svgBg: '#f4f8fc', chartBg: '#fff', chartBorder: '#c8d4e0',
-    gridLine: '#eef3f8',
-    curve: '#0072B2', curveFill: 'rgba(0,114,178,0.09)', meanLine: '#111',
-    bands: {
-      1: { fill: '#fffde6', swatch: '#E8D800', mark: '#B8AA00' },
-      2: { fill: '#fff3e0', swatch: '#E69F00', mark: '#C47F00' },
-      3: { fill: '#f5eaf5', swatch: '#CC79A7', mark: '#9A4D78' }
-    },
-    dot: '#0072B2', dotStroke: '#005A8E',
-    outlierDot: '#D55E00', outlierStroke: '#AA4A00',
-    bars: ['#E8D800', '#E69F00', '#CC79A7'],
-    infoBoxes: [
-      { bg: '#fffde6', border: '#B8AA00', head: '#5A5200', num: '#5A5200', text: '#4a5568' },
-      { bg: '#fff3e0', border: '#C47F00', head: '#7A4F00', num: '#7A4F00', text: '#4a5568' },
-      { bg: '#f5eaf5', border: '#9A4D78', head: '#6B3055', num: '#6B3055', text: '#4a5568' }
-    ]
+    cssVars:{'--header-bg':'linear-gradient(135deg,#0072B2,#005A8E)','--body-bg':'#eef3f8','--card-bg':'#fff','--card-border':'none','--text':'#1a202c','--muted':'#4a5568','--border':'#c8d4e0','--primary':'#0072B2','--divider':'#eef3f8','--btn-hover':'#f0f5fa','--theme-active-bg':'#dceeff'},
+    svgBg:'#f4f8fc',chartBg:'#fff',chartBorder:'#c8d4e0',gridLine:'#eef3f8',
+    curve:'#0072B2',curveFill:'rgba(0,114,178,0.09)',meanLine:'#111',
+    bands:{1:{fill:'#fffde6',swatch:'#E8D800',mark:'#B8AA00'},2:{fill:'#fff3e0',swatch:'#E69F00',mark:'#C47F00'},3:{fill:'#f5eaf5',swatch:'#CC79A7',mark:'#9A4D78'}},
+    dot:'#0072B2',dotStroke:'#005A8E',outlierDot:'#D55E00',outlierStroke:'#AA4A00',
+    bars:['#E8D800','#E69F00','#CC79A7'],
+    infoBoxes:[{bg:'#fffde6',border:'#B8AA00',head:'#5A5200',num:'#5A5200',text:'#4a5568'},{bg:'#fff3e0',border:'#C47F00',head:'#7A4F00',num:'#7A4F00',text:'#4a5568'},{bg:'#f5eaf5',border:'#9A4D78',head:'#6B3055',num:'#6B3055',text:'#4a5568'}]
   },
   hcontrast: {
-    // High contrast — maximum legibility for low vision
-    cssVars: {
-      '--header-bg':       'linear-gradient(135deg,#111827,#1f2937)',
-      '--body-bg':         '#ffffff',
-      '--card-bg':         '#ffffff',
-      '--card-border':     '2px solid #111827',
-      '--text':            '#111827',
-      '--muted':           '#374151',
-      '--border':          '#374151',
-      '--primary':         '#1d4ed8',
-      '--divider':         '#d1d5db',
-      '--btn-hover':       '#f3f4f6',
-      '--theme-active-bg': '#dbeafe'
-    },
-    svgBg: '#ffffff', chartBg: '#ffffff', chartBorder: '#111827',
-    gridLine: '#e5e7eb',
-    curve: '#1d4ed8', curveFill: 'rgba(29,78,216,0.07)', meanLine: '#111827',
-    bands: {
-      1: { fill: '#fefce8', swatch: '#ca8a04', mark: '#78350f' },
-      2: { fill: '#fff7ed', swatch: '#ea580c', mark: '#7c2d12' },
-      3: { fill: '#fef2f2', swatch: '#dc2626', mark: '#7f1d1d' }
-    },
-    dot: '#1d4ed8', dotStroke: '#1e3a8a',
-    outlierDot: '#dc2626', outlierStroke: '#7f1d1d',
-    bars: ['#ca8a04', '#ea580c', '#dc2626'],
-    infoBoxes: [
-      { bg: '#fefce8', border: '#78350f', head: '#451a03', num: '#451a03', text: '#292524' },
-      { bg: '#fff7ed', border: '#7c2d12', head: '#431407', num: '#431407', text: '#292524' },
-      { bg: '#fef2f2', border: '#7f1d1d', head: '#450a0a', num: '#450a0a', text: '#292524' }
-    ]
+    cssVars:{'--header-bg':'linear-gradient(135deg,#111827,#1f2937)','--body-bg':'#ffffff','--card-bg':'#ffffff','--card-border':'2px solid #111827','--text':'#111827','--muted':'#374151','--border':'#374151','--primary':'#1d4ed8','--divider':'#d1d5db','--btn-hover':'#f3f4f6','--theme-active-bg':'#dbeafe'},
+    svgBg:'#ffffff',chartBg:'#ffffff',chartBorder:'#111827',gridLine:'#e5e7eb',
+    curve:'#1d4ed8',curveFill:'rgba(29,78,216,0.07)',meanLine:'#111827',
+    bands:{1:{fill:'#fefce8',swatch:'#ca8a04',mark:'#78350f'},2:{fill:'#fff7ed',swatch:'#ea580c',mark:'#7c2d12'},3:{fill:'#fef2f2',swatch:'#dc2626',mark:'#7f1d1d'}},
+    dot:'#1d4ed8',dotStroke:'#1e3a8a',outlierDot:'#dc2626',outlierStroke:'#7f1d1d',
+    bars:['#ca8a04','#ea580c','#dc2626'],
+    infoBoxes:[{bg:'#fefce8',border:'#78350f',head:'#451a03',num:'#451a03',text:'#292524'},{bg:'#fff7ed',border:'#7c2d12',head:'#431407',num:'#431407',text:'#292524'},{bg:'#fef2f2',border:'#7f1d1d',head:'#450a0a',num:'#450a0a',text:'#292524'}]
   }
 };
 
-// ── State ────────────────────────────────────────────────────────────────────
 const state = {
-  data: [], dataMin: 0, dataMax: 100, unit: 'pts',
-  outlierThreshold: 3, bands: { 1: true, 2: true, 3: true }, theme: 'default'
+  data:[],dataMin:0,dataMax:100,unit:'pts',
+  outlierThreshold:3,bands:{1:true,2:true,3:true},theme:'default'
 };
 
 const PRESETS = {
-  exam:     { label: 'Exam Scores',           unit: 'pts', min: 0,   max: 100, data: [65,78,82,59,71,88,76,63,74,85,69,77,72,80,68,91,73,66,79,84,70,75,62,83,78,67,72,88,74,81] },
-  anxiety:  { label: 'Anxiety Scale (GAD-7)', unit: 'pts', min: 0,   max: 21,  data: [5,9,12,4,8,14,7,3,9,11,6,10,8,13,5,7,9,4,11,8,6,10,12,7,9,2,15,8,7,10] },
-  reaction: { label: 'Reaction Times',         unit: 'ms',  min: 100, max: 700, data: [290,340,380,265,315,370,310,285,330,360,305,335,320,355,298,410,325,275,345,375,312,328,260,368,342,318,295,350,388,307] },
-  iq:       { label: 'IQ Scores',              unit: 'pts', min: 55,  max: 145, data: [88,112,118,75,103,125,108,82,115,130,95,107,100,122,90,138,105,78,113,128,97,110,68,122,107,100,115,93,118,104] }
+  exam:    {label:'Exam Scores',          unit:'pts',min:0,  max:100,data:[65,78,82,59,71,88,76,63,74,85,69,77,72,80,68,91,73,66,79,84,70,75,62,83,78,67,72,88,74,81]},
+  anxiety: {label:'Anxiety Scale (GAD-7)',unit:'pts',min:0,  max:21, data:[5,9,12,4,8,14,7,3,9,11,6,10,8,13,5,7,9,4,11,8,6,10,12,7,9,2,15,8,7,10]},
+  reaction:{label:'Reaction Times',       unit:'ms', min:100,max:700,data:[290,340,380,265,315,370,310,285,330,360,305,335,320,355,298,410,325,275,345,375,312,328,260,368,342,318,295,350,388,307]},
+  iq:      {label:'IQ Scores',            unit:'pts',min:55, max:145,data:[88,112,118,75,103,125,108,82,115,130,95,107,100,122,90,138,105,78,113,128,97,110,68,122,107,100,115,93,118,104]}
 };
 
-const C = { left:60, right:660, top:10, axisY:275, dotTop:295, dotBottom:378, width:600, curveH:265 };
+const C={left:60,right:660,top:10,axisY:275,dotTop:295,dotBottom:378,width:600,curveH:265};
 
-// ── Math ──────────────────────────────────────────────────────────────────────
-function normalPDF(x, mu, sd) {
-  return Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+function normalPDF(x,mu,sd){return Math.exp(-0.5*((x-mu)/sd)**2)/(sd*Math.sqrt(2*Math.PI))}
+function calcStats(data){
+  if(data.length<2)return null;
+  const n=data.length,sorted=[...data].sort((a,b)=>a-b);
+  const mean=data.reduce((a,b)=>a+b,0)/n;
+  const variance=data.reduce((a,b)=>a+(b-mean)**2,0)/(n-1);
+  const sd=Math.sqrt(variance),m=Math.floor(n/2);
+  const median=n%2===0?(sorted[m-1]+sorted[m])/2:sorted[m];
+  return{n,mean,median,variance,sd,min:sorted[0],max:sorted[n-1]};
 }
-function calcStats(data) {
-  if (data.length < 2) return null;
-  const n = data.length;
-  const sorted = [...data].sort((a, b) => a - b);
-  const mean = data.reduce((a, b) => a + b, 0) / n;
-  const variance = data.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
-  const sd = Math.sqrt(variance);
-  const m = Math.floor(n / 2);
-  const median = n % 2 === 0 ? (sorted[m-1] + sorted[m]) / 2 : sorted[m];
-  return { n, mean, median, variance, sd, min: sorted[0], max: sorted[n-1] };
-}
-function toX(v)   { return C.left + (v - state.dataMin) / (state.dataMax - state.dataMin) * C.width; }
-function fromX(p) { return state.dataMin + (p - C.left) / C.width * (state.dataMax - state.dataMin); }
-function randNormal(mu, sd) {
-  const u1 = Math.random(), u2 = Math.random();
-  return mu + Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * sd;
-}
+function toX(v){return C.left+(v-state.dataMin)/(state.dataMax-state.dataMin)*C.width}
+function fromX(p){return state.dataMin+(p-C.left)/C.width*(state.dataMax-state.dataMin)}
+function randNormal(mu,sd){const u1=Math.random(),u2=Math.random();return mu+Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2)*sd}
 
-// ── SVG helpers ───────────────────────────────────────────────────────────────
-const NS = 'http://www.w3.org/2000/svg';
-function el(tag, attrs, text) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  if (text !== undefined) e.textContent = text;
-  return e;
-}
-function clear(id) { const g = document.getElementById(id); while (g.firstChild) g.removeChild(g.firstChild); }
-function add(id, node) { document.getElementById(id).appendChild(node); }
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
+function clear(id){const g=document.getElementById(id);while(g.firstChild)g.removeChild(g.firstChild)}
+function add(id,node){document.getElementById(id).appendChild(node)}
 
-// ── Theme application ─────────────────────────────────────────────────────────
-function applyTheme(key) {
-  state.theme = key;
-  const t = THEMES[key];
-
-  for (const [k, v] of Object.entries(t.cssVars))
-    document.documentElement.style.setProperty(k, v);
-
-  document.getElementById('svg-bg').setAttribute('fill', t.svgBg);
-  document.getElementById('chart-bg').setAttribute('fill', t.chartBg);
-  document.getElementById('chart-bg').setAttribute('stroke', t.chartBorder);
-  document.getElementById('chart-bg').setAttribute('stroke-width', key === 'hcontrast' ? '2' : '1');
-
-  [1,2,3].forEach(m => {
-    document.getElementById(`sw-${m}sd`).style.background = t.bands[m].swatch;
-    document.getElementById(`bar-${m}sd`).style.background = t.bars[m-1];
+function applyTheme(key){
+  state.theme=key;
+  const t=THEMES[key];
+  for(const[k,v]of Object.entries(t.cssVars))document.documentElement.style.setProperty(k,v);
+  document.getElementById('svg-bg').setAttribute('fill',t.svgBg);
+  document.getElementById('chart-bg').setAttribute('fill',t.chartBg);
+  document.getElementById('chart-bg').setAttribute('stroke',t.chartBorder);
+  document.getElementById('chart-bg').setAttribute('stroke-width',key==='hcontrast'?'2':'1');
+  [1,2,3].forEach(m=>{
+    document.getElementById(`sw-${m}sd`).style.background=t.bands[m].swatch;
+    document.getElementById(`bar-${m}sd`).style.background=t.bars[m-1];
   });
-
-  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === key));
-
-  // Info boxes
-  const INFO = [
-    { pct: '68%',   title: '±1 Standard Deviation',  body: 'About two-thirds of scores fall within one SD of the mean — the "typical" range. In a class of 30, approximately 20 students will score here.' },
-    { pct: '95%',   title: '±2 Standard Deviations', body: 'Scores outside ±2 SD begin to be considered unusual. In clinical psychology, this threshold often flags significant deviation from the norm.' },
-    { pct: '99.7%', title: '±3 Standard Deviations', body: 'Extreme outliers. Only ~3 in 1,000 scores fall outside this range under a true normal distribution — these warrant careful scrutiny.' }
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.theme===key));
+  const INFO=[
+    {pct:'68%',  title:'±1 Standard Deviation', body:'About two-thirds of scores fall within one SD of the mean — the "typical" range. In a class of 30, approximately 20 students will score here.'},
+    {pct:'95%',  title:'±2 Standard Deviations',body:'Scores outside ±2 SD begin to be considered unusual. In clinical psychology, this threshold often flags significant deviation from the norm.'},
+    {pct:'99.7%',title:'±3 Standard Deviations',body:'Extreme outliers. Only ~3 in 1,000 scores fall outside this range under a true normal distribution — these warrant careful scrutiny.'}
   ];
-  document.getElementById('info-grid').innerHTML = INFO.map((d, i) => {
-    const b = t.infoBoxes[i];
-    return `<div class="info-box" style="background:${b.bg};border-color:${b.border}">
-      <h4 style="color:${b.head}">${d.title}</h4>
-      <span class="big" style="color:${b.num}">${d.pct}</span>
-      <p style="color:${b.text}">${d.body}</p>
-    </div>`;
+  document.getElementById('info-grid').innerHTML=INFO.map((d,i)=>{
+    const b=t.infoBoxes[i];
+    return`<div class="info-box" style="background:${b.bg};border-color:${b.border}"><h4 style="color:${b.head}">${d.title}</h4><span class="big" style="color:${b.num}">${d.pct}</span><p style="color:${b.text}">${d.body}</p></div>`;
   }).join('');
-
   render();
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────
-function render() {
-  const stats = calcStats(state.data);
+function render(){
+  const stats=calcStats(state.data);
   ['g-bands','g-curve','g-mean','g-sdmarks','g-axis','g-dots'].forEach(clear);
-  document.getElementById('g-empty').style.display = state.data.length < 2 ? '' : 'none';
+  document.getElementById('g-empty').style.display=state.data.length<2?'':'none';
   drawAxis();
-  if (stats) { drawBands(stats); drawCurve(stats); drawMean(stats); drawSDMarks(stats); }
-  drawDots(stats);
-  updatePanel(stats);
+  if(stats){drawBands(stats);drawCurve(stats);drawMean(stats);drawSDMarks(stats)}
+  drawDots(stats);updatePanel(stats);
 }
-
-function drawAxis() {
-  const t = THEMES[state.theme];
-  const range = state.dataMax - state.dataMin;
-  add('g-axis', el('line', { x1:C.left, y1:C.axisY, x2:C.right, y2:C.axisY, stroke:'#718096', 'stroke-width':'1.5' }));
-  for (let i = 0; i <= 10; i++) {
-    const v = state.dataMin + (range / 10) * i;
-    const x = toX(v);
-    add('g-axis', el('line', { x1:x, y1:C.axisY, x2:x, y2:C.axisY+5, stroke:'#718096', 'stroke-width':'1' }));
-    add('g-axis', el('text', { x, y:C.axisY+16, 'text-anchor':'middle', fill:'#718096', 'font-size':'9.5', 'font-family':'Segoe UI,sans-serif' }, Math.round(v * 10) / 10));
-    add('g-axis', el('line', { x1:x, y1:C.top, x2:x, y2:C.axisY, stroke:t.gridLine, 'stroke-width':'1', 'stroke-dasharray':'3,3' }));
+function drawAxis(){
+  const t=THEMES[state.theme],range=state.dataMax-state.dataMin;
+  add('g-axis',el('line',{x1:C.left,y1:C.axisY,x2:C.right,y2:C.axisY,stroke:'#718096','stroke-width':'1.5'}));
+  for(let i=0;i<=10;i++){
+    const v=state.dataMin+(range/10)*i,x=toX(v);
+    add('g-axis',el('line',{x1:x,y1:C.axisY,x2:x,y2:C.axisY+5,stroke:'#718096','stroke-width':'1'}));
+    add('g-axis',el('text',{x,y:C.axisY+16,'text-anchor':'middle',fill:'#718096','font-size':'9.5','font-family':'Segoe UI,sans-serif'},Math.round(v*10)/10));
+    add('g-axis',el('line',{x1:x,y1:C.top,x2:x,y2:C.axisY,stroke:t.gridLine,'stroke-width':'1','stroke-dasharray':'3,3'}));
   }
-  add('g-axis', el('line', { x1:C.left, y1:C.dotTop-4, x2:C.right, y2:C.dotTop-4, stroke:'#e2e8f0', 'stroke-width':'1', 'stroke-dasharray':'4,3' }));
-  add('g-axis', el('text', { x:C.left-4, y:(C.dotTop+C.dotBottom)/2+3, 'text-anchor':'end', fill:'#cbd5e0', 'font-size':'8.5', 'font-family':'Segoe UI,sans-serif' }, state.unit));
+  add('g-axis',el('line',{x1:C.left,y1:C.dotTop-4,x2:C.right,y2:C.dotTop-4,stroke:'#e2e8f0','stroke-width':'1','stroke-dasharray':'4,3'}));
+  add('g-axis',el('text',{x:C.left-4,y:(C.dotTop+C.dotBottom)/2+3,'text-anchor':'end',fill:'#cbd5e0','font-size':'8.5','font-family':'Segoe UI,sans-serif'},state.unit));
 }
-
-function drawBands(stats) {
-  const t = THEMES[state.theme];
-  const { mean, sd } = stats;
-  for (const m of [3,2,1]) {
-    if (!state.bands[m]) continue;
-    const x1 = Math.max(C.left, toX(mean - m * sd));
-    const x2 = Math.min(C.right, toX(mean + m * sd));
-    if (x2 <= x1) continue;
-    add('g-bands', el('rect', { x:x1, y:C.top, width:x2-x1, height:C.axisY-C.top, fill:t.bands[m].fill }));
+function drawBands(stats){
+  const t=THEMES[state.theme],{mean,sd}=stats;
+  for(const m of[3,2,1]){
+    if(!state.bands[m])continue;
+    const x1=Math.max(C.left,toX(mean-m*sd)),x2=Math.min(C.right,toX(mean+m*sd));
+    if(x2<=x1)continue;
+    add('g-bands',el('rect',{x:x1,y:C.top,width:x2-x1,height:C.axisY-C.top,fill:t.bands[m].fill}));
   }
 }
-
-function drawCurve(stats) {
-  const t = THEMES[state.theme];
-  const { mean, sd } = stats;
-  const steps = 300;
-  const step = (state.dataMax - state.dataMin) / steps;
-  const scale = (C.curveH - 12) / normalPDF(mean, mean, sd);
-  let line = '', filled = '';
-  for (let i = 0; i <= steps; i++) {
-    const v = state.dataMin + i * step;
-    const x = toX(v);
-    const y = C.axisY - normalPDF(v, mean, sd) * scale;
-    const cmd = i === 0 ? 'M' : 'L';
-    line   += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
-    filled += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+function drawCurve(stats){
+  const t=THEMES[state.theme],{mean,sd}=stats,steps=300,step=(state.dataMax-state.dataMin)/steps;
+  const scale=(C.curveH-12)/normalPDF(mean,mean,sd);
+  let line='',filled='';
+  for(let i=0;i<=steps;i++){
+    const v=state.dataMin+i*step,x=toX(v),y=C.axisY-normalPDF(v,mean,sd)*scale;
+    const cmd=i===0?'M':'L';line+=`${cmd}${x.toFixed(1)},${y.toFixed(1)} `;filled+=`${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
   }
-  filled += `L${toX(state.dataMax)},${C.axisY} L${toX(state.dataMin)},${C.axisY} Z`;
-  add('g-curve', el('path', { d:filled, fill:t.curveFill, stroke:'none', 'clip-path':'url(#chart-clip)' }));
-  add('g-curve', el('path', { d:line, fill:'none', stroke:t.curve, 'stroke-width':'2.5', 'stroke-linejoin':'round', 'clip-path':'url(#chart-clip)' }));
+  filled+=`L${toX(state.dataMax)},${C.axisY} L${toX(state.dataMin)},${C.axisY} Z`;
+  add('g-curve',el('path',{d:filled,fill:t.curveFill,stroke:'none','clip-path':'url(#chart-clip)'}));
+  add('g-curve',el('path',{d:line,fill:'none',stroke:t.curve,'stroke-width':'2.5','stroke-linejoin':'round','clip-path':'url(#chart-clip)'}));
 }
-
-function drawMean(stats) {
-  const t = THEMES[state.theme];
-  const x = toX(stats.mean);
-  add('g-mean', el('line', { x1:x, y1:C.top, x2:x, y2:C.axisY, stroke:t.meanLine, 'stroke-width':'2', 'stroke-dasharray':'6,3' }));
-  add('g-mean', el('text', { x, y:C.top+11, 'text-anchor':'middle', fill:t.meanLine, 'font-size':'9.5', 'font-weight':'bold', 'font-family':'Segoe UI,sans-serif' }, `μ=${stats.mean.toFixed(1)}`));
+function drawMean(stats){
+  const t=THEMES[state.theme],x=toX(stats.mean);
+  add('g-mean',el('line',{x1:x,y1:C.top,x2:x,y2:C.axisY,stroke:t.meanLine,'stroke-width':'2','stroke-dasharray':'6,3'}));
+  add('g-mean',el('text',{x,y:C.top+11,'text-anchor':'middle',fill:t.meanLine,'font-size':'9.5','font-weight':'bold','font-family':'Segoe UI,sans-serif'},`μ=${stats.mean.toFixed(1)}`));
 }
-
-function drawSDMarks(stats) {
-  const t = THEMES[state.theme];
-  const { mean, sd } = stats;
-  for (const m of [1,2,3]) {
-    if (!state.bands[m]) continue;
-    const col = t.bands[m].mark;
-    for (const sign of [-1,1]) {
-      const x = toX(mean + sign * m * sd);
-      if (x < C.left || x > C.right) continue;
-      add('g-sdmarks', el('line', { x1:x, y1:C.top+18, x2:x, y2:C.axisY, stroke:col, 'stroke-width':'1', 'stroke-dasharray':'3,3', opacity:'.7' }));
-      add('g-sdmarks', el('text', { x, y:C.axisY-4, 'text-anchor':'middle', fill:col, 'font-size':'8.5', 'font-family':'Segoe UI,sans-serif' }, `${sign>0?'+':'−'}${m}σ`));
+function drawSDMarks(stats){
+  const t=THEMES[state.theme],{mean,sd}=stats;
+  for(const m of[1,2,3]){
+    if(!state.bands[m])continue;
+    const col=t.bands[m].mark;
+    for(const sign of[-1,1]){
+      const x=toX(mean+sign*m*sd);
+      if(x<C.left||x>C.right)continue;
+      add('g-sdmarks',el('line',{x1:x,y1:C.top+18,x2:x,y2:C.axisY,stroke:col,'stroke-width':'1','stroke-dasharray':'3,3',opacity:'.7'}));
+      add('g-sdmarks',el('text',{x,y:C.axisY-4,'text-anchor':'middle',fill:col,'font-size':'8.5','font-family':'Segoe UI,sans-serif'},`${sign>0?'+':'−'}${m}σ`));
     }
   }
 }
-
-function drawDots(stats) {
-  const t = THEMES[state.theme];
-  if (state.data.length === 0) return;
-  const r = 5;
-  const binW = (state.dataMax - state.dataMin) / 70;
-  const bins = {};
-  state.data.forEach((v, i) => {
-    const key = Math.round(v / binW);
-    if (!bins[key]) bins[key] = [];
-    bins[key].push(i);
-  });
-  const stackOf = new Array(state.data.length);
-  Object.values(bins).forEach(idxs => idxs.forEach((di, si) => { stackOf[di] = si; }));
-  state.data.forEach((v, idx) => {
-    const isOut = stats && Math.abs(v - stats.mean) > state.outlierThreshold * stats.sd;
-    const x = toX(v);
-    const y = C.dotBottom - r - stackOf[idx] * (r * 2 + 1.5);
-    if (x < C.left - r || x > C.right + r || y < C.dotTop) return;
-    const c = el('circle', {
-      cx: x.toFixed(1), cy: y.toFixed(1), r,
-      fill: isOut ? t.outlierDot : t.dot,
-      stroke: isOut ? t.outlierStroke : t.dotStroke,
-      'stroke-width': '1', opacity: '.88', style: 'cursor:pointer'
-    });
-    const title = document.createElementNS(NS, 'title');
-    title.textContent = `${v.toFixed(1)} ${state.unit}${isOut ? ' ← OUTLIER' : ''}`;
-    c.appendChild(title);
-    c.addEventListener('contextmenu', e => { e.preventDefault(); state.data.splice(idx, 1); render(); });
-    add('g-dots', c);
+function drawDots(stats){
+  const t=THEMES[state.theme];
+  if(state.data.length===0)return;
+  const r=5,binW=(state.dataMax-state.dataMin)/70,bins={};
+  state.data.forEach((v,i)=>{const key=Math.round(v/binW);if(!bins[key])bins[key]=[];bins[key].push(i)});
+  const stackOf=new Array(state.data.length);
+  Object.values(bins).forEach(idxs=>idxs.forEach((di,si)=>{stackOf[di]=si}));
+  state.data.forEach((v,idx)=>{
+    const isOut=stats&&Math.abs(v-stats.mean)>state.outlierThreshold*stats.sd;
+    const x=toX(v),y=C.dotBottom-r-stackOf[idx]*(r*2+1.5);
+    if(x<C.left-r||x>C.right+r||y<C.dotTop)return;
+    const c=el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r,fill:isOut?t.outlierDot:t.dot,stroke:isOut?t.outlierStroke:t.dotStroke,'stroke-width':'1',opacity:'.88',style:'cursor:pointer'});
+    const title=document.createElementNS(NS,'title');title.textContent=`${v.toFixed(1)} ${state.unit}${isOut?' ← OUTLIER':''}`;c.appendChild(title);
+    c.addEventListener('contextmenu',e=>{e.preventDefault();state.data.splice(idx,1);render()});
+    add('g-dots',c);
   });
 }
-
-function updatePanel(stats) {
-  document.getElementById('s-n').textContent = state.data.length;
-  if (!stats) {
-    ['s-mean','s-median','s-sd','s-var','s-range'].forEach(id => { document.getElementById(id).textContent = '—'; });
-    document.getElementById('s-out').textContent = '0';
-    document.getElementById('s-out').className = 'stat-value';
-    [1,2,3].forEach(m => { document.getElementById(`w-${m}sd`).textContent = '—'; document.getElementById(`bar-${m}sd`).style.width = '0%'; });
-    document.getElementById('skew-note').style.display = 'none';
-    return;
+function updatePanel(stats){
+  document.getElementById('s-n').textContent=state.data.length;
+  if(!stats){
+    ['s-mean','s-median','s-sd','s-var','s-range'].forEach(id=>{document.getElementById(id).textContent='—'});
+    document.getElementById('s-out').textContent='0';document.getElementById('s-out').className='stat-value';
+    [1,2,3].forEach(m=>{document.getElementById(`w-${m}sd`).textContent='—';document.getElementById(`bar-${m}sd`).style.width='0%'});
+    document.getElementById('skew-note').style.display='none';return;
   }
-  document.getElementById('s-mean').textContent    = stats.mean.toFixed(2);
-  document.getElementById('s-median').textContent  = stats.median.toFixed(2);
-  document.getElementById('s-sd').textContent      = stats.sd.toFixed(2);
-  document.getElementById('s-var').textContent     = stats.variance.toFixed(2);
-  document.getElementById('s-range').textContent   = `${stats.min.toFixed(1)} – ${stats.max.toFixed(1)}`;
-  const outCount = state.data.filter(v => Math.abs(v - stats.mean) > state.outlierThreshold * stats.sd).length;
-  const outEl = document.getElementById('s-out');
-  outEl.textContent = outCount;
-  outEl.className = outCount > 0 ? 'stat-value hot' : 'stat-value';
-  [1,2,3].forEach(m => {
-    const cnt = state.data.filter(v => Math.abs(v - stats.mean) <= m * stats.sd).length;
-    const pct = (cnt / stats.n * 100).toFixed(1);
-    document.getElementById(`w-${m}sd`).textContent = `${cnt}/${stats.n} (${pct}%)`;
-    document.getElementById(`bar-${m}sd`).style.width = `${pct}%`;
+  document.getElementById('s-mean').textContent=stats.mean.toFixed(2);
+  document.getElementById('s-median').textContent=stats.median.toFixed(2);
+  document.getElementById('s-sd').textContent=stats.sd.toFixed(2);
+  document.getElementById('s-var').textContent=stats.variance.toFixed(2);
+  document.getElementById('s-range').textContent=`${stats.min.toFixed(1)} – ${stats.max.toFixed(1)}`;
+  const outCount=state.data.filter(v=>Math.abs(v-stats.mean)>state.outlierThreshold*stats.sd).length;
+  const outEl=document.getElementById('s-out');outEl.textContent=outCount;outEl.className=outCount>0?'stat-value hot':'stat-value';
+  [1,2,3].forEach(m=>{
+    const cnt=state.data.filter(v=>Math.abs(v-stats.mean)<=m*stats.sd).length;
+    const pct=(cnt/stats.n*100).toFixed(1);
+    document.getElementById(`w-${m}sd`).textContent=`${cnt}/${stats.n} (${pct}%)`;
+    document.getElementById(`bar-${m}sd`).style.width=`${pct}%`;
   });
-  const diff = stats.mean - stats.median;
-  const skewEl = document.getElementById('skew-note');
-  if (Math.abs(diff) > stats.sd * 0.15 && stats.n >= 5) {
-    const dir = diff > 0 ? 'right (positive)' : 'left (negative)';
-    skewEl.textContent = `⚠️ Mean ${diff > 0 ? '>' : '<'} Median — may be skewed ${dir}. Outliers pull the mean but not the median.`;
-    skewEl.style.display = 'block';
-  } else {
-    skewEl.style.display = 'none';
-  }
+  const diff=stats.mean-stats.median,skewEl=document.getElementById('skew-note');
+  if(Math.abs(diff)>stats.sd*0.15&&stats.n>=5){
+    const dir=diff>0?'right (positive)':'left (negative)';
+    skewEl.textContent=`⚠️ Mean ${diff>0?'>':'<'} Median — may be skewed ${dir}. Outliers pull the mean but not the median.`;
+    skewEl.style.display='block';
+  }else{skewEl.style.display='none'}
 }
 
-// ── Animation ─────────────────────────────────────────────────────────────────
-let animTimer = null, animQueue = [], animIdx = 0;
-
-function stopAnim() {
-  if (animTimer) { clearInterval(animTimer); animTimer = null; }
-  animQueue = []; animIdx = 0;
-  const btn = document.getElementById('btn-build100');
-  btn.textContent = '▶ Animate: Add 100 Points';
-  btn.className = 'btn btn-animate';
-  document.getElementById('anim-status').textContent = '';
+let animTimer=null,animQueue=[],animIdx=0;
+function stopAnim(){
+  if(animTimer){clearInterval(animTimer);animTimer=null}
+  animQueue=[];animIdx=0;
+  const btn=document.getElementById('btn-build100');
+  btn.textContent='▶ Animate: Add 100 Points';btn.className='btn btn-animate';
+  document.getElementById('anim-status').textContent='';
 }
-
-function startBuild100() {
-  if (animTimer) { stopAnim(); return; }   // toggle: click again to stop
-
-  const stats = calcStats(state.data);
-  const mu = stats ? stats.mean : (state.dataMin + state.dataMax) / 2;
-  const sd = stats ? stats.sd   : (state.dataMax - state.dataMin) / 7;
-
-  animQueue = Array.from({ length: 100 }, () =>
-    Math.round(Math.max(state.dataMin, Math.min(state.dataMax, randNormal(mu, sd))) * 10) / 10
-  );
-  animIdx = 0;
-
-  const btn = document.getElementById('btn-build100');
-  btn.textContent = '⏹ Stop Animation';
-  btn.className = 'btn btn-stop';
-
-  animTimer = setInterval(() => {
-    if (animIdx >= animQueue.length) { stopAnim(); return; }
+function startBuild100(){
+  if(animTimer){stopAnim();return}
+  const stats=calcStats(state.data);
+  const mu=stats?stats.mean:(state.dataMin+state.dataMax)/2;
+  const sd=stats?stats.sd:(state.dataMax-state.dataMin)/7;
+  animQueue=Array.from({length:100},()=>Math.round(Math.max(state.dataMin,Math.min(state.dataMax,randNormal(mu,sd)))*10)/10);
+  animIdx=0;
+  const btn=document.getElementById('btn-build100');btn.textContent='⏹ Stop Animation';btn.className='btn btn-stop';
+  animTimer=setInterval(()=>{
+    if(animIdx>=animQueue.length){stopAnim();return}
     state.data.push(animQueue[animIdx++]);
-    document.getElementById('anim-status').textContent = `Adding point ${animIdx} of 100…`;
+    document.getElementById('anim-status').textContent=`Adding point ${animIdx} of 100…`;
     render();
-  }, 45);
+  },45);
 }
 
-// ── Events ────────────────────────────────────────────────────────────────────
-document.getElementById('chart-svg').addEventListener('click', e => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  const svgX = (e.clientX - rect.left) * (680 / rect.width);
-  if (svgX < C.left || svgX > C.right) return;
-  const v = fromX(svgX);
-  if (v < state.dataMin || v > state.dataMax) return;
-  state.data.push(Math.round(v * 10) / 10);
+document.getElementById('chart-svg').addEventListener('click',e=>{
+  const rect=e.currentTarget.getBoundingClientRect();
+  const svgX=(e.clientX-rect.left)*(680/rect.width);
+  if(svgX<C.left||svgX>C.right)return;
+  const v=fromX(svgX);if(v<state.dataMin||v>state.dataMax)return;
+  state.data.push(Math.round(v*10)/10);render();
+});
+document.getElementById('preset-select').addEventListener('change',e=>{
+  const p=PRESETS[e.target.value];if(!p)return;
+  stopAnim();state.data=[...p.data];state.dataMin=p.min;state.dataMax=p.max;state.unit=p.unit;
+  document.getElementById('axis-label').textContent=p.label;render();
+});
+document.getElementById('outlier-thresh').addEventListener('change',e=>{state.outlierThreshold=parseFloat(e.target.value);render()});
+document.getElementById('btn-build100').addEventListener('click',startBuild100);
+document.getElementById('btn-add-random').addEventListener('click',()=>{
+  const stats=calcStats(state.data);
+  const mu=stats?stats.mean:(state.dataMin+state.dataMax)/2;
+  const sd=stats?stats.sd:(state.dataMax-state.dataMin)/8;
+  for(let i=0;i<10;i++)state.data.push(Math.round(Math.max(state.dataMin,Math.min(state.dataMax,randNormal(mu,sd)))*10)/10);
   render();
 });
-
-document.getElementById('preset-select').addEventListener('change', e => {
-  const p = PRESETS[e.target.value]; if (!p) return;
-  stopAnim();
-  state.data = [...p.data]; state.dataMin = p.min; state.dataMax = p.max; state.unit = p.unit;
-  document.getElementById('axis-label').textContent = p.label;
-  render();
+document.getElementById('btn-add-outlier').addEventListener('click',()=>{
+  const stats=calcStats(state.data);
+  if(!stats){state.data.push(Math.round(state.dataMax*0.96*10)/10);render();return}
+  const dir=Math.random()<0.5?-1:1;
+  const dist=(state.outlierThreshold+0.6+Math.random()*0.8)*stats.sd;
+  state.data.push(Math.round(Math.max(state.dataMin,Math.min(state.dataMax,stats.mean+dir*dist))*10)/10);render();
 });
-
-document.getElementById('outlier-thresh').addEventListener('change', e => {
-  state.outlierThreshold = parseFloat(e.target.value); render();
+document.getElementById('btn-clear').addEventListener('click',()=>{
+  stopAnim();state.data=[];document.getElementById('preset-select').value='';render();
 });
-
-document.getElementById('btn-build100').addEventListener('click', startBuild100);
-
-document.getElementById('btn-add-random').addEventListener('click', () => {
-  const stats = calcStats(state.data);
-  const mu = stats ? stats.mean : (state.dataMin + state.dataMax) / 2;
-  const sd = stats ? stats.sd   : (state.dataMax - state.dataMin) / 8;
-  for (let i = 0; i < 10; i++)
-    state.data.push(Math.round(Math.max(state.dataMin, Math.min(state.dataMax, randNormal(mu, sd))) * 10) / 10);
-  render();
-});
-
-document.getElementById('btn-add-outlier').addEventListener('click', () => {
-  const stats = calcStats(state.data);
-  if (!stats) { state.data.push(Math.round(state.dataMax * 0.96 * 10) / 10); render(); return; }
-  const dir  = Math.random() < 0.5 ? -1 : 1;
-  const dist = (state.outlierThreshold + 0.6 + Math.random() * 0.8) * stats.sd;
-  state.data.push(Math.round(Math.max(state.dataMin, Math.min(state.dataMax, stats.mean + dir * dist)) * 10) / 10);
-  render();
-});
-
-document.getElementById('btn-clear').addEventListener('click', () => {
-  stopAnim(); state.data = [];
-  document.getElementById('preset-select').value = '';
-  render();
-});
-
-[1,2,3].forEach(m => {
-  document.getElementById(`cb-${m}sd`).addEventListener('change', e => {
-    state.bands[m] = e.target.checked; render();
-  });
-});
-
-document.querySelectorAll('.theme-btn').forEach(btn => {
-  btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-});
-
-// Init
+[1,2,3].forEach(m=>{document.getElementById(`cb-${m}sd`).addEventListener('change',e=>{state.bands[m]=e.target.checked;render()})});
+document.querySelectorAll('.theme-btn').forEach(btn=>{btn.addEventListener('click',()=>applyTheme(btn.dataset.theme))});
 applyTheme('default');
+</script>
+
+<!-- ── Lesson Controller ───────────────────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL = 10;
+  let current = 0;
+  let mcqAnswered = {}; // { slideIdx: true }
+  let lessonTimer = null;
+  let lessonData = [];
+  let lessonIdx = 0;
+  let empTimer = null;
+  let empStep = 0;
+
+  // ── Slide definitions ──────────────────────────────────────────────────────
+  const SLIDES = [
+    { title: 'Welcome!', type: 'info' },
+    { title: 'What is a Distribution?', type: 'info' },
+    { title: 'Quick Check', type: 'mcq' },
+    { title: 'The Normal Distribution', type: 'info' },
+    { title: 'The 68 – 95 – 99.7 Rule', type: 'info' },
+    { title: 'Quick Check', type: 'mcq' },
+    { title: 'Watch It Happen', type: 'anim' },
+    { title: 'Why Psychology Cares', type: 'info' },
+    { title: 'Quick Check', type: 'mcq' },
+    { title: "You're Ready!", type: 'done' },
+  ];
+
+  // ── Render helpers ─────────────────────────────────────────────────────────
+  function lNS() { return 'http://www.w3.org/2000/svg'; }
+
+  function lEl(tag, attrs, text) {
+    const e = document.createElementNS(lNS(), tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function lRandNormal(mu, sd) {
+    const u1 = Math.random(), u2 = Math.random();
+    return mu + Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) * sd;
+  }
+
+  function lNormalPDF(x, mu, sd) {
+    return Math.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * Math.sqrt(2 * Math.PI));
+  }
+
+  // ── Slide content builders ─────────────────────────────────────────────────
+
+  function slide0() {
+    return `
+      <div class="welcome-icon">📊</div>
+      <div class="ls-title">Welcome to the Normal Distribution Lesson</div>
+      <div class="ls-subtitle">A short interactive lesson before you explore the tool</div>
+      <div class="ls-body">
+        This lesson will teach you what a <strong>normal distribution</strong> is, show you one forming right before your eyes, and explain why it matters so much in psychology research.
+      </div>
+      <div class="ls-body">
+        There are <strong>3 short quiz questions</strong> along the way to check your understanding. The whole lesson takes about 5 minutes.
+      </div>
+      <div class="ls-highlight">
+        <strong>No prior statistics knowledge needed.</strong> We'll build everything up from scratch, step by step.
+      </div>
+      <div class="welcome-chips">
+        <span class="welcome-chip">🎯 10 short slides</span>
+        <span class="welcome-chip">✅ 3 quiz questions</span>
+        <span class="welcome-chip">📈 Live animation</span>
+        <span class="welcome-chip">🧠 Psychology examples</span>
+      </div>`;
+  }
+
+  function slide1() {
+    return `
+      <div class="ls-title">What is a Distribution?</div>
+      <div class="ls-subtitle">Understanding how data spreads out</div>
+      <div class="ls-body">
+        Imagine you give a memory test to 200 psychology students and record everyone's score. Not everyone will get exactly the same result — some will score high, some low, and most will land somewhere in the middle.
+      </div>
+      <div class="ls-body">
+        When we plot all those scores on a chart — putting each value along the bottom and counting how many people got that score — we get a picture of how the data <em>distributes</em> itself. This picture is called a <strong>distribution</strong>.
+      </div>
+      <svg viewBox="0 0 520 120" style="width:100%;border-radius:8px;background:#fafbff;border:1px solid #e2e8f0;margin:14px 0">
+        ${buildDotLineViz()}
+      </svg>
+      <div class="ls-highlight">
+        <strong>Key idea:</strong> In many real-world measurements — test scores, reaction times, heights, IQ — most people cluster near the <strong>average</strong>, and fewer people sit at the extreme high or low ends.
+      </div>`;
+  }
+
+  function buildDotLineViz() {
+    // Static dot-strip showing a rough bell shape across a number line
+    const pts = [
+      22,28,32,36,38,40,42,42,44,44,45,46,46,47,47,48,48,48,49,49,
+      50,50,50,50,51,51,51,52,52,53,53,54,54,55,56,57,58,60,64,70
+    ];
+    const min = 10, max = 80, w = 480, lx = 20, axY = 100;
+    const toX = v => lx + (v - min) / (max - min) * w;
+    const bins = {};
+    pts.forEach(v => { const k = Math.round(v / 3); bins[k] = (bins[k] || 0) + 1; });
+    const mapped = pts.map(v => ({ v, bin: Math.round(v / 3) }));
+    const counts = {};
+    let dots = '';
+    mapped.forEach(({ v, bin }) => {
+      counts[bin] = (counts[bin] || 0);
+      const x = toX(v);
+      const y = axY - 6 - counts[bin] * 13;
+      counts[bin]++;
+      const col = v < 35 || v > 65 ? '#fc8181' : (v < 42 || v > 58 ? '#ecc94b' : '#667eea');
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y}" r="5" fill="${col}" opacity=".85"/>`;
+    });
+    const labels = ['Low\nscores', 'Average scores', 'High\nscores'];
+    return `
+      <line x1="${lx}" y1="${axY}" x2="${lx + w}" y2="${axY}" stroke="#cbd5e0" stroke-width="1.5"/>
+      ${dots}
+      <text x="${toX(25)}" y="115" text-anchor="middle" font-size="9" fill="#e53e3e" font-family="Segoe UI,sans-serif">Few low scores</text>
+      <text x="${toX(50)}" y="115" text-anchor="middle" font-size="9" fill="#667eea" font-family="Segoe UI,sans-serif">Most scores cluster here</text>
+      <text x="${toX(70)}" y="115" text-anchor="middle" font-size="9" fill="#e53e3e" font-family="Segoe UI,sans-serif">Few high scores</text>
+      <text x="${toX(10)}" y="${axY + 14}" text-anchor="start" font-size="8" fill="#a0aec0" font-family="Segoe UI,sans-serif">0</text>
+      <text x="${toX(80)}" y="${axY + 14}" text-anchor="end" font-size="8" fill="#a0aec0" font-family="Segoe UI,sans-serif">100</text>`;
+  }
+
+  function slide2_mcq() {
+    return `
+      <div class="ls-subtitle">Question 1 of 3</div>
+      <div class="mcq-question">You measure the reaction times of 500 participants in a psychology experiment. Which pattern would you expect?</div>
+      <div class="mcq-options" id="mcq-opts">
+        <button class="mcq-opt" data-idx="0"><span class="opt-letter">A</span>Every participant has a completely different, random reaction time with no pattern at all</button>
+        <button class="mcq-opt" data-idx="1"><span class="opt-letter">B</span>All participants react at almost exactly the same speed</button>
+        <button class="mcq-opt" data-idx="2"><span class="opt-letter">C</span>Most participants cluster around an average speed, with fewer people being very fast or very slow</button>
+        <button class="mcq-opt" data-idx="3"><span class="opt-letter">D</span>Most participants are either very fast or very slow, with very few in the middle</button>
+      </div>
+      <div class="mcq-feedback" id="mcq-fb"></div>`;
+  }
+
+  function slide3() {
+    return `
+      <div class="ls-title">The Normal Distribution</div>
+      <div class="ls-subtitle">The famous bell curve</div>
+      <div class="ls-body">
+        When many people cluster near the average with fewer at the extremes, the data forms a specific, elegant shape — the <strong>bell curve</strong>, also called the <strong>normal distribution</strong>.
+      </div>
+      <svg viewBox="0 0 520 160" style="width:100%;border-radius:8px;background:#fafbff;border:1px solid #e2e8f0;margin:12px 0">
+        ${buildBellCurveSVG()}
+      </svg>
+      <ul class="ls-key-points">
+        <li data-icon="🔔">It is perfectly <strong>symmetrical</strong> — the left and right sides are mirror images</li>
+        <li data-icon="🎯">The <strong>mean, median, and mode</strong> all sit at exactly the same point: the peak</li>
+        <li data-icon="📉">The curve <strong>tapers off</strong> towards both ends but never quite touches zero (the tails extend to infinity)</li>
+        <li data-icon="🌍">It appears naturally in the real world: heights, IQ scores, reaction times, exam results…</li>
+      </ul>`;
+  }
+
+  function buildBellCurveSVG() {
+    const mu = 260, sd = 55, w = 480, lx = 20, axY = 130, h = 110;
+    const peak = lNormalPDF(mu, mu, sd);
+    let fill = '', line = '';
+    for (let i = 0; i <= 200; i++) {
+      const x = lx + (i / 200) * w;
+      const v = lx + (i / 200) * w; // pixel space
+      const xVal = (i / 200) * 520;
+      const pdf = lNormalPDF(xVal, mu, sd);
+      const y = axY - (pdf / peak) * h;
+      const cmd = i === 0 ? 'M' : 'L';
+      fill += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+      line += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+    }
+    fill += `L${lx + w},${axY} L${lx},${axY} Z`;
+    const mX = lx + (mu / 520) * w;
+    return `
+      <line x1="${lx}" y1="${axY}" x2="${lx + w}" y2="${axY}" stroke="#cbd5e0" stroke-width="1.5"/>
+      <path d="${fill}" fill="rgba(102,126,234,0.12)" stroke="none"/>
+      <path d="${line}" fill="none" stroke="#667eea" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="${mX}" y1="15" x2="${mX}" y2="${axY}" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="${mX}" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a5568" font-family="Segoe UI,sans-serif">Mean = Median = Mode</text>
+      <text x="${lx + 10}" y="${axY - 5}" font-size="9" fill="#e53e3e" font-family="Segoe UI,sans-serif">← Few extreme lows</text>
+      <text x="${lx + w - 10}" y="${axY - 5}" text-anchor="end" font-size="9" fill="#e53e3e" font-family="Segoe UI,sans-serif">Few extreme highs →</text>
+      <text x="${mX}" y="${axY + 14}" text-anchor="middle" font-size="9" fill="#667eea" font-family="Segoe UI,sans-serif">Most values here</text>`;
+  }
+
+  function slide4() {
+    return `
+      <div class="ls-title">The 68 – 95 – 99.7 Rule</div>
+      <div class="ls-subtitle">The most useful fact about the normal distribution</div>
+      <div class="ls-body">
+        One of the most powerful things about the normal distribution is that we always know exactly how much data falls within a certain distance from the mean. That distance is measured in <strong>standard deviations (σ)</strong>.
+      </div>
+      <div class="ls-body">
+        A standard deviation tells you the typical "spread" of the data — how far values tend to stray from the average.
+      </div>
+      <svg id="empirical-svg" viewBox="0 0 520 170">
+        ${buildEmpiricalSVG()}
+      </svg>
+      <div class="emp-legend">
+        <div class="emp-legend-item"><div class="emp-swatch" style="background:#f0fff4;border:2px solid #48bb78"></div> ±1σ = 68% of data</div>
+        <div class="emp-legend-item"><div class="emp-swatch" style="background:#fffff0;border:2px solid #ecc94b"></div> ±2σ = 95% of data</div>
+        <div class="emp-legend-item"><div class="emp-swatch" style="background:#fff5f5;border:2px solid #fc8181"></div> ±3σ = 99.7% of data</div>
+      </div>
+      <div class="ls-highlight" style="margin-top:12px">
+        <strong>Example:</strong> If IQ scores have a mean of 100 and SD of 15, then 68% of people score between 85–115, 95% score between 70–130, and 99.7% score between 55–145.
+      </div>`;
+  }
+
+  function buildEmpiricalSVG() {
+    const mu = 260, sd = 60, w = 480, lx = 20, axY = 130, h = 105;
+    const peak = lNormalPDF(mu, mu, sd);
+    const toX = v => lx + (v / 520) * w;
+    const toY = v => axY - (lNormalPDF(v, mu, sd) / peak) * h;
+
+    // Band fills
+    function bandPath(lo, hi) {
+      let p = `M${toX(lo).toFixed(1)},${axY}`;
+      for (let i = 0; i <= 100; i++) {
+        const v = lo + (hi - lo) * (i / 100);
+        p += ` L${toX(v).toFixed(1)},${toY(v).toFixed(1)}`;
+      }
+      p += ` L${toX(hi).toFixed(1)},${axY} Z`;
+      return p;
+    }
+
+    // Curve line
+    let curve = '';
+    for (let i = 0; i <= 200; i++) {
+      const xVal = (i / 200) * 520;
+      const x = toX(xVal), y = toY(xVal);
+      curve += (i === 0 ? 'M' : 'L') + `${x.toFixed(1)},${y.toFixed(1)} `;
+    }
+
+    const b3lo = mu - 3 * sd, b3hi = mu + 3 * sd;
+    const b2lo = mu - 2 * sd, b2hi = mu + 2 * sd;
+    const b1lo = mu - sd, b1hi = mu + sd;
+
+    return `
+      <path d="${bandPath(b3lo, b3hi)}" fill="#fff5f5"/>
+      <path d="${bandPath(b2lo, b2hi)}" fill="#fffff0"/>
+      <path d="${bandPath(b1lo, b1hi)}" fill="#f0fff4"/>
+      <line x1="${lx}" y1="${axY}" x2="${lx + w}" y2="${axY}" stroke="#cbd5e0" stroke-width="1.5"/>
+      <path d="${curve}" fill="none" stroke="#667eea" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="${toX(mu).toFixed(1)}" y1="10" x2="${toX(mu).toFixed(1)}" y2="${axY}" stroke="#4a5568" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="${toX(mu)}" y="8" text-anchor="middle" font-size="9" font-weight="bold" fill="#4a5568" font-family="Segoe UI,sans-serif">μ</text>
+      <text x="${toX(b1lo)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#38a169" font-family="Segoe UI,sans-serif">−1σ</text>
+      <text x="${toX(b1hi)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#38a169" font-family="Segoe UI,sans-serif">+1σ</text>
+      <text x="${toX(b2lo)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#d69e2e" font-family="Segoe UI,sans-serif">−2σ</text>
+      <text x="${toX(b2hi)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#d69e2e" font-family="Segoe UI,sans-serif">+2σ</text>
+      <text x="${toX(b3lo)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#e53e3e" font-family="Segoe UI,sans-serif">−3σ</text>
+      <text x="${toX(b3hi)}" y="${axY + 14}" text-anchor="middle" font-size="8.5" fill="#e53e3e" font-family="Segoe UI,sans-serif">+3σ</text>
+      <text x="${((toX(b1lo) + toX(b1hi)) / 2).toFixed(1)}" y="50" text-anchor="middle" font-size="10" font-weight="bold" fill="#276749" font-family="Segoe UI,sans-serif">68%</text>
+      <text x="${((toX(b2lo) + toX(b2hi)) / 2).toFixed(1)}" y="30" text-anchor="middle" font-size="9" fill="#744210" font-family="Segoe UI,sans-serif">95%</text>
+      <text x="${((toX(b3lo) + toX(b3hi)) / 2).toFixed(1)}" y="18" text-anchor="middle" font-size="9" fill="#e53e3e" font-family="Segoe UI,sans-serif">99.7%</text>`;
+  }
+
+  function slide5_mcq() {
+    return `
+      <div class="ls-subtitle">Question 2 of 3</div>
+      <div class="mcq-question">In a normal distribution, approximately what percentage of values fall <em>within 2 standard deviations</em> of the mean?</div>
+      <div class="mcq-options" id="mcq-opts">
+        <button class="mcq-opt" data-idx="0"><span class="opt-letter">A</span>50% — exactly half the data</button>
+        <button class="mcq-opt" data-idx="1"><span class="opt-letter">B</span>68% — about two-thirds</button>
+        <button class="mcq-opt" data-idx="2"><span class="opt-letter">C</span>95% — almost all of the data</button>
+        <button class="mcq-opt" data-idx="3"><span class="opt-letter">D</span>99.7% — nearly everything</button>
+      </div>
+      <div class="mcq-feedback" id="mcq-fb"></div>`;
+  }
+
+  function slide6_anim() {
+    return `
+      <div class="ls-title">Watch It Happen</div>
+      <div class="ls-subtitle">100 random data points, added one by one</div>
+      <div class="ls-body">
+        Below, we'll add 100 randomly generated data points from a normal distribution. Watch as the bell curve gradually <strong>emerges naturally</strong> from the data.
+      </div>
+      <div class="anim-controls">
+        <button class="anim-play-btn" id="l-anim-play">▶ Start Animation</button>
+        <button class="anim-play-btn" id="l-anim-reset" style="background:#718096">↺ Reset</button>
+      </div>
+      <svg id="lesson-anim-svg" viewBox="0 0 540 210" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="540" height="210" fill="#fafbff" rx="6"/>
+        <rect id="la-chartbg" x="30" y="8" width="500" height="155" fill="#fff" stroke="#e2e8f0" stroke-width="1" rx="2"/>
+        <g id="la-bands"></g>
+        <g id="la-curve"></g>
+        <g id="la-mean"></g>
+        <g id="la-axis"></g>
+        <g id="la-dots"></g>
+        <text id="la-empty" x="280" y="90" text-anchor="middle" fill="#cbd5e0" font-size="12" font-family="Segoe UI,sans-serif">Press Start to begin</text>
+      </svg>
+      <div id="lesson-anim-status">Press "Start Animation" to watch the bell curve form</div>`;
+  }
+
+  function slide7() {
+    return `
+      <div class="ls-title">Why Psychology Cares</div>
+      <div class="ls-subtitle">Normality is a foundation of statistical testing</div>
+      <div class="ls-body">
+        Many of the most commonly used statistical tests in psychology assume your data is <strong>normally distributed</strong>. These are called <strong>parametric tests</strong>.
+      </div>
+      <div class="psych-test-list">
+        <div class="psych-test"><div class="test-name">t-test</div><div class="test-use">Compare two group means</div></div>
+        <div class="psych-test"><div class="test-name">ANOVA</div><div class="test-use">Compare 3+ group means</div></div>
+        <div class="psych-test"><div class="test-name">Pearson r</div><div class="test-use">Test linear correlation</div></div>
+      </div>
+      <ul class="ls-key-points">
+        <li data-icon="⚠️">If the normality assumption is <strong>violated</strong>, these tests can produce misleading results — even if the p-value looks significant</li>
+        <li data-icon="🔍">That's why checking normality (using histograms, Q-Q plots, or tests like Shapiro-Wilk) is one of the <strong>first steps</strong> in any analysis</li>
+        <li data-icon="🔄">If your data isn't normal, don't panic — there are alternative <strong>non-parametric tests</strong> that don't assume normality (e.g., Mann-Whitney U, Kruskal-Wallis)</li>
+        <li data-icon="📏">Larger samples (n > 30) are more forgiving due to the <strong>Central Limit Theorem</strong> — but it's still good practice to check</li>
+      </ul>`;
+  }
+
+  function slide8_mcq() {
+    return `
+      <div class="ls-subtitle">Question 3 of 3</div>
+      <div class="mcq-question">You're running an independent-samples t-test to compare stress levels between two groups. Why should you first check whether the data is normally distributed?</div>
+      <div class="mcq-options" id="mcq-opts">
+        <button class="mcq-opt" data-idx="0"><span class="opt-letter">A</span>To make sure the graphs and charts look visually appealing</button>
+        <button class="mcq-opt" data-idx="1"><span class="opt-letter">B</span>The t-test assumes normality — if this is violated, the results may be invalid and misleading</button>
+        <button class="mcq-opt" data-idx="2"><span class="opt-letter">C</span>Normal data is always more accurate than non-normal data</button>
+        <button class="mcq-opt" data-idx="3"><span class="opt-letter">D</span>You only need to check normality if your sample size is smaller than 10</button>
+      </div>
+      <div class="mcq-feedback" id="mcq-fb"></div>`;
+  }
+
+  function slide9() {
+    return `
+      <div class="ls-title">You're Ready to Explore!</div>
+      <div class="ls-body">Excellent work — you've covered the key ideas behind the normal distribution. Here's what you've learned:</div>
+      <div class="done-checkmarks">
+        <div class="done-check">✅ Data from many real measurements naturally forms a bell-shaped normal distribution</div>
+        <div class="done-check">✅ 68% of data falls within ±1σ, 95% within ±2σ, and 99.7% within ±3σ of the mean</div>
+        <div class="done-check">✅ Many psychological statistical tests (t-test, ANOVA) assume normality — always check!</div>
+      </div>
+      <div class="ls-highlight">
+        <strong>Now it's your turn.</strong> In the tool, you can load real psychology datasets, add your own data points, and see the distribution — including the SD bands and empirical rule — update live.
+      </div>
+      <button class="done-enter-btn" id="l-enter-tool">Enter the Tool →</button>`;
+  }
+
+  // MCQ correct answers (0-indexed option)
+  const MCQ_CORRECT = { 2: 2, 5: 2, 8: 1 };
+  const MCQ_FEEDBACK = {
+    2: {
+      correct: "Correct! In most real-world measurements, values cluster near the average, with fewer observations at the extremes. This clustering is what produces the bell-shaped normal distribution.",
+      wrong: "Not quite. While individual data points vary, they don't spread randomly or bunch at the extremes — they tend to cluster around an average value."
+    },
+    5: {
+      correct: "Correct! Within ±2 standard deviations you'll find approximately 95% of all values. This is part of the 68–95–99.7 empirical rule.",
+      wrong: "Not quite — revisit the empirical rule diagram. Remember: ±1σ = 68%, ±2σ = 95%, ±3σ = 99.7%."
+    },
+    8: {
+      correct: "Correct! The t-test is a parametric test that assumes normally distributed data. If that assumption is violated, the test may give you misleading p-values.",
+      wrong: "Not quite. The key reason is statistical: parametric tests like the t-test are built on the mathematical assumption of normality. Violating it can invalidate results."
+    }
+  };
+
+  // ── Navigation logic ───────────────────────────────────────────────────────
+  function canAdvance() {
+    if (SLIDES[current].type === 'mcq') return !!mcqAnswered[current];
+    return true;
+  }
+
+  function cleanup() {
+    if (lessonTimer) { clearInterval(lessonTimer); lessonTimer = null; }
+    if (empTimer) { clearInterval(empTimer); empTimer = null; }
+  }
+
+  function updateHeader() {
+    document.getElementById('lesson-step-label').textContent = `Step ${current + 1} of ${TOTAL}`;
+    document.getElementById('lesson-progress-fill').style.width = `${((current) / (TOTAL - 1)) * 100}%`;
+    const dotsEl = document.getElementById('lesson-dots');
+    dotsEl.innerHTML = SLIDES.map((_, i) =>
+      `<div class="l-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`
+    ).join('');
+  }
+
+  function updateNav() {
+    const prevBtn = document.getElementById('l-prev');
+    const nextBtn = document.getElementById('l-next');
+    prevBtn.style.visibility = current === 0 ? 'hidden' : 'visible';
+    if (current === TOTAL - 1) {
+      nextBtn.style.display = 'none';
+    } else {
+      nextBtn.style.display = '';
+      nextBtn.textContent = current === TOTAL - 2 ? 'Finish →' : 'Next →';
+      nextBtn.disabled = !canAdvance();
+    }
+  }
+
+  function renderSlide() {
+    cleanup();
+    const content = document.getElementById('lesson-content');
+    content.classList.add('fading');
+    setTimeout(() => {
+      content.innerHTML = getContent(current);
+      content.classList.remove('fading');
+      updateHeader();
+      updateNav();
+      wireSlide(current);
+    }, 200);
+  }
+
+  function getContent(idx) {
+    switch (idx) {
+      case 0: return slide0();
+      case 1: return slide1();
+      case 2: return slide2_mcq();
+      case 3: return slide3();
+      case 4: return slide4();
+      case 5: return slide5_mcq();
+      case 6: return slide6_anim();
+      case 7: return slide7();
+      case 8: return slide8_mcq();
+      case 9: return slide9();
+    }
+  }
+
+  function wireSlide(idx) {
+    if (SLIDES[idx].type === 'mcq') wireMCQ(idx);
+    if (idx === 6) wireAnim();
+    if (idx === 9) {
+      document.getElementById('l-enter-tool').addEventListener('click', closelesson);
+    }
+  }
+
+  // ── MCQ wiring ─────────────────────────────────────────────────────────────
+  function wireMCQ(slideIdx) {
+    const opts = document.querySelectorAll('#mcq-opts .mcq-opt');
+    const fb = document.getElementById('mcq-fb');
+    const correct = MCQ_CORRECT[slideIdx];
+    const msgs = MCQ_FEEDBACK[slideIdx];
+
+    if (mcqAnswered[slideIdx]) {
+      // Already answered — restore state
+      opts.forEach((opt, i) => {
+        opt.classList.add('disabled');
+        if (i === correct) opt.classList.add('correct');
+      });
+      fb.textContent = '✅ ' + msgs.correct;
+      fb.className = 'mcq-feedback show correct';
+      return;
+    }
+
+    opts.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        if (mcqAnswered[slideIdx]) return;
+        const chosen = parseInt(opt.dataset.idx);
+        opts.forEach(o => o.classList.add('disabled'));
+        if (chosen === correct) {
+          opt.classList.add('correct');
+          fb.textContent = '✅ ' + msgs.correct;
+          fb.className = 'mcq-feedback show correct';
+          mcqAnswered[slideIdx] = true;
+          updateNav();
+        } else {
+          opt.classList.add('wrong');
+          opts[correct].classList.add('correct');
+          fb.textContent = '❌ ' + msgs.wrong;
+          fb.className = 'mcq-feedback show wrong';
+          // Re-enable after 2s to let them retry... actually mark as needing retry
+          setTimeout(() => {
+            opts.forEach(o => {
+              o.classList.remove('wrong', 'correct', 'disabled');
+            });
+            fb.className = 'mcq-feedback';
+          }, 2200);
+        }
+      });
+    });
+  }
+
+  // ── Mini animation chart ───────────────────────────────────────────────────
+  const LA = {
+    viewW: 540, viewH: 210,
+    l: 30, r: 530, top: 8, axY: 163, dotTop: 170, dotBot: 206,
+    w: 500, curveH: 155,
+    mu: 50, sd: 13, min: 10, max: 90
+  };
+
+  function laToX(v) { return LA.l + (v - LA.min) / (LA.max - LA.min) * LA.w; }
+
+  function laCalcStats(data) {
+    if (data.length < 2) return null;
+    const n = data.length;
+    const mean = data.reduce((a, b) => a + b, 0) / n;
+    const variance = data.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1);
+    return { n, mean, sd: Math.sqrt(variance) };
+  }
+
+  function laDrawAll(data) {
+    const svg = document.getElementById('lesson-anim-svg');
+    if (!svg) return;
+    const stats = laCalcStats(data);
+
+    // Clear groups
+    ['la-bands', 'la-curve', 'la-mean', 'la-axis', 'la-dots'].forEach(id => {
+      const g = document.getElementById(id);
+      if (g) while (g.firstChild) g.removeChild(g.firstChild);
+    });
+
+    const emptyEl = document.getElementById('la-empty');
+    if (emptyEl) emptyEl.style.display = data.length < 3 ? '' : 'none';
+
+    // Axis
+    const axisG = document.getElementById('la-axis');
+    if (axisG) {
+      const axLine = document.createElementNS(lNS(), 'line');
+      axLine.setAttribute('x1', LA.l); axLine.setAttribute('y1', LA.axY);
+      axLine.setAttribute('x2', LA.r); axLine.setAttribute('y2', LA.axY);
+      axLine.setAttribute('stroke', '#cbd5e0'); axLine.setAttribute('stroke-width', '1.5');
+      axisG.appendChild(axLine);
+      for (let i = 0; i <= 8; i++) {
+        const v = LA.min + (LA.max - LA.min) * (i / 8);
+        const x = laToX(v);
+        const tick = document.createElementNS(lNS(), 'line');
+        tick.setAttribute('x1', x); tick.setAttribute('y1', LA.axY);
+        tick.setAttribute('x2', x); tick.setAttribute('y2', LA.axY + 5);
+        tick.setAttribute('stroke', '#cbd5e0'); tick.setAttribute('stroke-width', '1');
+        axisG.appendChild(tick);
+        const lbl = document.createElementNS(lNS(), 'text');
+        lbl.setAttribute('x', x); lbl.setAttribute('y', LA.axY + 15);
+        lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('font-size', '8');
+        lbl.setAttribute('fill', '#a0aec0'); lbl.setAttribute('font-family', 'Segoe UI,sans-serif');
+        lbl.textContent = Math.round(v);
+        axisG.appendChild(lbl);
+      }
+    }
+
+    if (!stats) return;
+
+    // Bands (only ±1σ for clarity)
+    const bandsG = document.getElementById('la-bands');
+    if (bandsG) {
+      const x1 = Math.max(LA.l, laToX(stats.mean - stats.sd));
+      const x2 = Math.min(LA.r, laToX(stats.mean + stats.sd));
+      const band = document.createElementNS(lNS(), 'rect');
+      band.setAttribute('x', x1); band.setAttribute('y', LA.top);
+      band.setAttribute('width', Math.max(0, x2 - x1)); band.setAttribute('height', LA.axY - LA.top);
+      band.setAttribute('fill', 'rgba(102,126,234,0.08)');
+      bandsG.appendChild(band);
+    }
+
+    // Curve
+    if (data.length >= 5) {
+      const curveG = document.getElementById('la-curve');
+      if (curveG) {
+        const peak = lNormalPDF(stats.mean, stats.mean, stats.sd);
+        const scale = (LA.curveH - 8) / peak;
+        let linePath = '', fillPath = '';
+        for (let i = 0; i <= 200; i++) {
+          const v = LA.min + (LA.max - LA.min) * (i / 200);
+          const x = laToX(v);
+          const y = LA.axY - lNormalPDF(v, stats.mean, stats.sd) * scale;
+          const cmd = i === 0 ? 'M' : 'L';
+          linePath += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+          fillPath += `${cmd}${x.toFixed(1)},${y.toFixed(1)} `;
+        }
+        fillPath += `L${LA.r},${LA.axY} L${LA.l},${LA.axY} Z`;
+        const fp = document.createElementNS(lNS(), 'path');
+        fp.setAttribute('d', fillPath); fp.setAttribute('fill', 'rgba(102,126,234,0.12)'); fp.setAttribute('stroke', 'none');
+        curveG.appendChild(fp);
+        const lp = document.createElementNS(lNS(), 'path');
+        lp.setAttribute('d', linePath); lp.setAttribute('fill', 'none');
+        lp.setAttribute('stroke', '#667eea'); lp.setAttribute('stroke-width', '2');
+        lp.setAttribute('stroke-linejoin', 'round');
+        curveG.appendChild(lp);
+      }
+    }
+
+    // Mean line
+    const meanG = document.getElementById('la-mean');
+    if (meanG && stats) {
+      const mx = laToX(stats.mean);
+      const ml = document.createElementNS(lNS(), 'line');
+      ml.setAttribute('x1', mx); ml.setAttribute('y1', LA.top);
+      ml.setAttribute('x2', mx); ml.setAttribute('y2', LA.axY);
+      ml.setAttribute('stroke', '#4a5568'); ml.setAttribute('stroke-width', '1.5');
+      ml.setAttribute('stroke-dasharray', '4,3');
+      meanG.appendChild(ml);
+      const mt = document.createElementNS(lNS(), 'text');
+      mt.setAttribute('x', mx); mt.setAttribute('y', LA.top + 10);
+      mt.setAttribute('text-anchor', 'middle'); mt.setAttribute('font-size', '8.5');
+      mt.setAttribute('font-weight', 'bold'); mt.setAttribute('fill', '#4a5568');
+      mt.setAttribute('font-family', 'Segoe UI,sans-serif');
+      mt.textContent = `μ=${stats.mean.toFixed(1)}`;
+      meanG.appendChild(mt);
+    }
+
+    // Dots (beeswarm)
+    const dotsG = document.getElementById('la-dots');
+    if (dotsG && data.length > 0) {
+      const r = 4;
+      const binW = (LA.max - LA.min) / 55;
+      const bins = {};
+      data.forEach((v, i) => {
+        const key = Math.round(v / binW);
+        if (!bins[key]) bins[key] = [];
+        bins[key].push(i);
+      });
+      const stackOf = new Array(data.length);
+      Object.values(bins).forEach(idxs => idxs.forEach((di, si) => { stackOf[di] = si; }));
+      data.forEach((v, idx) => {
+        const x = laToX(v);
+        const y = LA.dotBot - r - stackOf[idx] * (r * 2 + 1);
+        if (x < LA.l - r || x > LA.r + r || y < LA.dotTop) return;
+        const c = document.createElementNS(lNS(), 'circle');
+        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', r);
+        c.setAttribute('fill', '#667eea'); c.setAttribute('stroke', '#5a6fd8');
+        c.setAttribute('stroke-width', '0.8'); c.setAttribute('opacity', '0.8');
+        dotsG.appendChild(c);
+      });
+    }
+  }
+
+  function wireAnim() {
+    lessonData = [];
+    lessonIdx = 0;
+    laDrawAll([]);
+
+    const playBtn = document.getElementById('l-anim-play');
+    const resetBtn = document.getElementById('l-anim-reset');
+    const statusEl = document.getElementById('lesson-anim-status');
+
+    function stopLessonAnim() {
+      if (lessonTimer) { clearInterval(lessonTimer); lessonTimer = null; }
+      if (playBtn) { playBtn.textContent = '▶ Start Animation'; playBtn.disabled = false; }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (lessonTimer) { stopLessonAnim(); return; }
+      lessonData = [];
+      lessonIdx = 0;
+      playBtn.textContent = '⏹ Stop';
+      const target = Array.from({ length: 100 }, () =>
+        Math.round(Math.max(LA.min, Math.min(LA.max, lRandNormal(LA.mu, LA.sd))) * 10) / 10
+      );
+      lessonTimer = setInterval(() => {
+        if (lessonIdx >= target.length) {
+          stopLessonAnim();
+          statusEl.textContent = '100 points added — notice how closely the data fits the bell curve!';
+          return;
+        }
+        lessonData.push(target[lessonIdx++]);
+        laDrawAll(lessonData);
+        const msgs = [
+          [5,  'A few points in — hard to see a pattern yet...'],
+          [15, 'Starting to see some clustering in the middle...'],
+          [30, 'The bell shape is beginning to emerge!'],
+          [50, 'Halfway there — the curve fits quite well already'],
+          [75, 'Getting close to 100 — the distribution is clear'],
+          [100,'Done! See how naturally the bell curve formed?']
+        ];
+        const n = lessonIdx;
+        for (const [threshold, msg] of msgs) {
+          if (n === threshold) { statusEl.textContent = msg; break; }
+        }
+      }, 60);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stopLessonAnim();
+      lessonData = [];
+      laDrawAll([]);
+      statusEl.textContent = 'Press "Start Animation" to watch the bell curve form';
+    });
+  }
+
+  // ── Close lesson ───────────────────────────────────────────────────────────
+  function closelesson() {
+    cleanup();
+    const overlay = document.getElementById('lesson-overlay');
+    overlay.classList.add('fade-out');
+    setTimeout(() => { overlay.style.display = 'none'; }, 500);
+  }
+
+  // ── Bind nav buttons ───────────────────────────────────────────────────────
+  document.getElementById('l-prev').addEventListener('click', () => {
+    if (current > 0) { cleanup(); current--; renderSlide(); }
+  });
+
+  document.getElementById('l-next').addEventListener('click', () => {
+    if (!canAdvance()) return;
+    if (current < TOTAL - 1) { cleanup(); current++; renderSlide(); }
+  });
+
+  document.getElementById('l-skip').addEventListener('click', () => {
+    if (confirm('Skip the lesson and go straight to the tool?')) closelesson();
+  });
+
+  // ── Initialise ─────────────────────────────────────────────────────────────
+  renderSlide();
+
+})();
 </script>
 </body>
 </html>
