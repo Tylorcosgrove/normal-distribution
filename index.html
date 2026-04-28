@@ -263,7 +263,7 @@
 <!-- ── Main Tool ──────────────────────────────────────────────────────────── -->
 <header>
   <h1>Normal Distribution Explorer</h1>
-  <p>Interactive statistics simulation for psychology students</p>
+  <p>Click to add points, load a preset dataset, or try adding random points or outliers. See how the statistics change on the right. </p>
 </header>
 <div class="container">
   <div class="main-grid">
@@ -657,7 +657,7 @@ applyTheme('default');
     return `
       <div class="welcome-icon">📊</div>
       <div class="ls-title">Welcome to the Normal Distribution Lesson</div>
-      <div class="ls-subtitle">A short interactive lesson before you explore the tool</div>
+      <div class="ls-subtitle">A short interactive lesson before you can use a simulation</div>
       <div class="ls-body">
         This lesson will teach you what a <strong>normal distribution</strong> is, show you one forming right before your eyes, and explain why it matters so much in psychology research.
       </div>
@@ -665,7 +665,7 @@ applyTheme('default');
         There are <strong>3 short quiz questions</strong> along the way to check your understanding. The whole lesson takes about 5 minutes.
       </div>
       <div class="ls-highlight">
-        <strong>No prior statistics knowledge needed.</strong> We'll build everything up from scratch, step by step.
+        <strong>This is an introduction to teach you about distributions, standard deviation and outliers.</strong> We'll build everything up from scratch, step by step.
       </div>
       <div class="welcome-chips">
         <span class="welcome-chip">🎯 10 short slides</span>
@@ -683,7 +683,7 @@ applyTheme('default');
         Imagine you give a memory test to 200 psychology students and record everyone's score. Not everyone will get exactly the same result — some will score high, some low, and most will land somewhere in the middle.
       </div>
       <div class="ls-body">
-        When we plot all those scores on a chart — putting each value along the bottom and counting how many people got that score — we get a picture of how the data <em>distributes</em> itself. This picture is called a <strong>distribution</strong>.
+        When we plot all those scores on a chart — putting each value along the bottom and counting how many people got that score — we get a picture of how the data spreads out along the possible scores. This picture is called a <strong>distribution</strong>.
       </div>
       <svg viewBox="0 0 520 120" style="width:100%;border-radius:8px;background:#fafbff;border:1px solid #e2e8f0;margin:14px 0">
         ${buildDotLineViz()}
@@ -751,7 +751,7 @@ applyTheme('default');
       <ul class="ls-key-points">
         <li data-icon="🔔">It is perfectly <strong>symmetrical</strong> — the left and right sides are mirror images</li>
         <li data-icon="🎯">The <strong>mean, median, and mode</strong> all sit at exactly the same point: the peak</li>
-        <li data-icon="📉">The curve <strong>tapers off</strong> towards both ends but never quite touches zero (the tails extend to infinity)</li>
+        <li data-icon="📉">The curve <strong>tapers off</strong> towards both ends but never quite touches zero</li>
         <li data-icon="🌍">It appears naturally in the real world: heights, IQ scores, reaction times, exam results…</li>
       </ul>`;
   }
@@ -906,8 +906,7 @@ applyTheme('default');
       <ul class="ls-key-points">
         <li data-icon="⚠️">If the normality assumption is <strong>violated</strong>, these tests can produce misleading results — even if the p-value looks significant</li>
         <li data-icon="🔍">That's why checking normality (using histograms, Q-Q plots, or tests like Shapiro-Wilk) is one of the <strong>first steps</strong> in any analysis</li>
-        <li data-icon="🔄">If your data isn't normal, don't panic — there are alternative <strong>non-parametric tests</strong> that don't assume normality (e.g., Mann-Whitney U, Kruskal-Wallis)</li>
-        <li data-icon="📏">Larger samples (n > 30) are more forgiving due to the <strong>Central Limit Theorem</strong> — but it's still good practice to check</li>
+        <li data-icon="🔄">If your data isn't normal, don't panic — there are alternative <strong>non-parametric tests</strong> that don't assume normality (e.g., Spearman Correlation, Mann-Whitney U, Kruskal-Wallis)</li>
       </ul>`;
   }
 
